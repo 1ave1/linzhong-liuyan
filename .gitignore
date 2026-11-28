@@ -1,0 +1,17 @@
+# 部署产物（由 部署.py 生成）
+dist/
+
+# 日文原版，仅供对照，不要提交
+_原版参考/
+
+# 备份文件
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+*.log
