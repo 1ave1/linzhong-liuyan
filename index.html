@@ -1,0 +1,2029 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>临终留言</title>
+<meta name="description" content="被刺了。在视野变暗摇晃、沉入黑暗之前，用血在地板上写下凶手的名字。死后，警方解读你的临终留言。全4起案件的濒死行动。">
+<meta name="theme-color" content="#0b0505">
+<meta property="og:title" content="临终留言">
+<meta property="og:description" content="被刺了。在沉入黑暗之前用血写下凶手的名字。在看不见的情况下写下的字，警察（大家）能解读吗？">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://1ave1.github.io/linzhong-liuyan/">
+<meta property="og:image" content="https://1ave1.github.io/linzhong-liuyan/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://1ave1.github.io/linzhong-liuyan/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blood:#8e0b12;
+  --blood2:#c3121d;
+  --ink:#1b2130;
+  --paper:#f4f1ea;
+  --brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0505;color:#eee;font-family:var(--sans);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;border:0}
+.screen{position:fixed;inset:0;display:none}
+.screen.active{display:block}
+
+/* ---------- TITLE ---------- */
+#title{background:radial-gradient(ellipse at 50% 30%,#2a0709 0%,#0b0505 70%);overflow-y:auto}
+#title .drips{position:absolute;top:0;left:0;right:0;height:120px;pointer-events:none}
+.t-inner{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 20px 40px;text-align:center;gap:18px;max-width:560px;margin:0 auto}
+.t-pre{font-family:var(--brush);color:#c9a9a9;letter-spacing:.3em;font-size:14px}
+h1{font-family:var(--brush);font-weight:400;font-size:clamp(40px,11vw,72px);line-height:1.05;color:var(--blood2);
+  text-shadow:0 0 18px rgba(195,18,29,.45),0 3px 0 #3a0004;letter-spacing:.02em}
+h1 small{display:block;font-size:.42em;color:#e9dcdc;letter-spacing:.35em;margin-top:10px;text-shadow:none}
+.t-lead{font-family:var(--brush);font-size:clamp(17px,4.6vw,21px);line-height:1.9;color:#efe6e6}
+.t-lead b{color:#ff4a52;font-size:1.25em}
+.t-lead em{font-style:normal;border-bottom:2px solid var(--blood2)}
+.t-rule{list-style:none;display:grid;gap:8px;font-size:14px;color:#cdbebe;text-align:left;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 18px;width:100%}
+.t-rule li::before{content:"🩸";margin-right:8px}
+.t-pick{font-family:var(--brush);font-size:20px;color:#fff;margin-top:4px}
+.t-stages{display:grid;gap:10px;width:100%}
+.t-stage{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:14px 18px;border-radius:14px;text-align:left;color:#fff;
+  background:linear-gradient(90deg,rgba(208,22,34,.55),rgba(125,6,16,.35));border:1px solid rgba(255,90,98,.5);
+  box-shadow:0 6px 22px rgba(208,22,34,.25);transition:transform .12s}
+.t-stage:active{transform:scale(.97)}
+.t-stage b{font-family:var(--brush);font-weight:400;font-size:21px}
+.t-stage em{font-style:normal;font-weight:900;color:#ffd7d9;font-size:20px;grid-row:1/3;grid-column:2;text-align:right}
+.t-stage em small{display:block;font-size:11px;font-weight:700;color:#f4b6b9;letter-spacing:.1em}
+.t-stage span{font-size:13px;color:#f4dada}
+.t-stage .best{grid-column:1/-1;font-size:12px;color:#ffd23a;font-weight:700}
+.t-stage .best.none{color:#c9a9a9;font-weight:500}
+.t-note{font-size:12px;color:#866}
+/* custom case */
+.t-custom{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px 18px;border-radius:14px;text-align:left;color:#fff;
+  background:rgba(255,255,255,.05);border:1px dashed rgba(255,170,175,.6);transition:transform .12s}
+.t-custom:active{transform:scale(.97)}
+.t-custom b{font-family:var(--brush);font-weight:400;font-size:20px}
+.t-custom span{font-size:12px;color:#e6caca}
+.t-custom em{font-style:normal;grid-row:1/3;grid-column:2;font-size:13px;font-weight:900;color:#ffd7d9}
+#custom{background:radial-gradient(ellipse at 50% 20%,#2a0709 0%,#0b0505 70%);overflow-y:auto}
+.cu-inner{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 32px) 20px 40px;display:grid;gap:16px;color:#efe6e6}
+.cu-inner h2{font-family:var(--brush);font-weight:400;font-size:clamp(30px,8vw,42px);color:var(--blood2);text-align:center;text-shadow:0 0 16px rgba(195,18,29,.45)}
+.cu-lead{font-family:var(--brush);text-align:center;line-height:1.8;font-size:16px;color:#e6d6d6}
+.cu-f{display:grid;gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px}
+.cu-f > label,.cu-f > .lb{font-size:14px;font-weight:900;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cu-f small{font-size:12px;font-weight:500;color:#c9a9a9}
+.cu-f input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#1a0d0e;color:#fff;font-size:18px;font-family:var(--brush)}
+.cu-f input[type=text]:focus{outline:2px solid var(--blood2);border-color:transparent}
+.cu-f input[type=range]{width:100%;accent-color:#d01622}
+.cu-sec{font-size:22px;font-weight:900;color:#ffd7d9}
+.cu-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cu-lv button{padding:10px 4px;border-radius:10px;font-size:13px;font-weight:900;color:#e6caca;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2)}
+.cu-lv button.on{color:#fff;background:linear-gradient(90deg,#d01622,#8a0612);border-color:#ff5a62}
+.cu-note{font-size:12px;color:#b39999;line-height:1.7}
+.cu-btns{display:grid;gap:10px}
+.cu-btns button{padding:15px;border-radius:12px;font-size:16px;font-weight:900;color:#fff;border:0}
+#cuGo{background:linear-gradient(90deg,#d01622,#8a0612);box-shadow:0 6px 22px rgba(208,22,34,.4)}
+#cuGo:disabled{opacity:.4;box-shadow:none}
+#cuLink{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3) !important}
+#cuBack{background:transparent;color:#c9a9a9 !important;font-size:14px !important;border:1px solid rgba(255,255,255,.15) !important}
+/* ===== RED FREE GAMES 共通：他のゲーム・要望フォーム・フッター ===== */
+.t-more{display:block;width:100%;max-width:340px;padding:14px;border-radius:999px;text-align:center;text-decoration:none;font-weight:900;font-size:17px;
+  color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35)}
+.t-more:active{transform:scale(.97)}
+.btn-more{display:block;padding:16px;border-radius:12px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;
+  background:#1b2130;color:#fff}
+.fb-link{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#c9a9a9;text-decoration:underline;text-align:center}
+.fb-link.r{color:#556;margin-top:12px}
+.site-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:700;color:#a99}
+.site-foot .coffee{background:#ffdd57;color:#2a1a14;border:2px solid #2a1a14;border-radius:99px;padding:6px 12px;text-decoration:none}
+.site-foot .pv{color:#a99;font-weight:600;text-decoration:underline}
+
+/* ---------- GAME ---------- */
+#game{background:#000;touch-action:none;cursor:none}
+#stage{position:absolute;inset:0;transform-origin:50% 50%;will-change:filter,transform}
+#stage canvas{position:absolute;left:0;top:0}
+#fog{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(120,0,6,.35) 0%,rgba(60,0,2,.78) 55%,rgba(20,0,0,.95) 100%)}
+#noise{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:overlay;image-rendering:pixelated}
+#tunnel{position:absolute;inset:0;pointer-events:none}
+#dark{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0}
+#hurt{position:absolute;inset:0;pointer-events:none;background:#c00;opacity:0}
+#hurt.on{animation:hurt .7s ease-out}
+@keyframes hurt{0%{opacity:.85}100%{opacity:0}}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 12px) 16px 0;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}
+#hud .heart{font-size:26px;filter:drop-shadow(0 0 6px rgba(255,0,0,.6));transition:transform .08s}
+#life{flex:1;height:12px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);overflow:hidden}
+#life i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff2a36,#ff7a50);transform-origin:left;box-shadow:0 0 10px #f22}
+#timer{font-weight:900;font-size:22px;min-width:74px;text-align:right;color:#fff;text-shadow:0 0 8px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
+#msg{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;font-family:var(--brush);
+  font-size:clamp(18px,5vw,26px);color:#fff;text-shadow:0 0 10px #000,0 0 3px #000;pointer-events:none;z-index:5;transition:opacity .6s;padding:0 16px}
+#ready{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;z-index:6;
+  text-align:center;padding:16px}
+#ready p{font-family:var(--brush);font-size:clamp(18px,5.4vw,26px);color:#3a0a0a;background:rgba(255,248,236,.82);padding:10px 20px;border-radius:12px;
+  box-shadow:0 6px 30px rgba(0,0,0,.25);animation:breathe 1.4s ease-in-out infinite}
+#ready p b{color:#c3121d;font-size:1.3em}
+#ready small{font-size:13px;color:#4a2a2a;background:rgba(255,248,236,.7);padding:6px 12px;border-radius:8px}
+#ready .stage-no{font-family:var(--brush);font-size:18px;letter-spacing:.4em;color:#fff;background:#7d0610;padding:6px 16px 6px 22px;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#ready .odai-label{font-size:13px;font-weight:700;color:#4a2a2a;background:rgba(255,248,236,.75);padding:4px 12px;border-radius:6px}
+#ready .odai-big{font-family:var(--brush);font-size:clamp(40px,13vw,72px);line-height:1.2;color:#2a0306;background:rgba(255,248,236,.92);padding:4px 26px;border-radius:12px;
+  letter-spacing:.14em;box-shadow:0 6px 30px rgba(0,0,0,.25)}
+#hudOdai{position:absolute;top:calc(env(safe-area-inset-top) + 46px);left:16px;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);
+  padding:5px 12px;border-radius:6px;z-index:5;pointer-events:none}
+#hudOdai b{font-family:var(--brush);font-weight:400;font-size:17px;margin-left:4px;letter-spacing:.08em}
+#slow{position:absolute;left:0;right:0;top:22%;text-align:center;font-family:var(--brush);font-size:clamp(20px,6vw,30px);color:#fff;
+  text-shadow:0 0 12px #000,0 0 4px #000;z-index:5;pointer-events:none;opacity:0;transition:opacity .25s}
+#slow.on{opacity:1}
+@keyframes breathe{50%{transform:scale(1.04)}}
+#black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:10;transition:opacity 1.1s ease-in;display:flex;align-items:center;justify-content:center}
+#black.on{opacity:1}
+#dokun{font-family:var(--brush);font-size:clamp(28px,9vw,54px);color:#5a0006;opacity:0;transition:opacity .25s,transform .25s;letter-spacing:.1em}
+#dokun.beat{opacity:1;transform:scale(1.12);color:#9b0a12;text-shadow:0 0 22px rgba(160,0,10,.6)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+#flash.on{animation:flash 1.3s ease-out forwards}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+
+/* ---------- RESULT ---------- */
+#result,#final{background:var(--paper);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text;
+  background-image:linear-gradient(rgba(30,40,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(30,40,60,.05) 1px,transparent 1px);background-size:24px 24px}
+.r-wrap{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px 48px}
+.r-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:16px;flex-wrap:wrap}
+.r-head .badge{display:inline-block;background:var(--ink);color:#ffd23a;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:.1em}
+.r-head h2{font-family:var(--brush);font-weight:400;font-size:clamp(22px,6vw,32px);margin-top:6px}
+.r-head .case{font-size:12px;color:#556;text-align:right;line-height:1.6}
+.evidence{position:relative;background:#fff;padding:10px 10px 36px;box-shadow:0 10px 30px rgba(20,25,40,.18),0 2px 4px rgba(20,25,40,.12);transform:rotate(-.6deg)}
+.evidence img{display:block;width:100%;height:auto;background:#d9cdb4}
+.evidence.reveal img{animation:expose 1.6s ease-out}
+@keyframes expose{0%{filter:brightness(4) contrast(.4) blur(6px)}35%{filter:brightness(1.8) contrast(.8) blur(1px)}100%{filter:none}}
+.evidence figcaption{position:absolute;left:12px;right:12px;bottom:8px;font-size:12px;color:#445;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evidence .tape{position:absolute;top:-10px;width:90px;height:24px;background:rgba(255,230,140,.75);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.evidence .tape.l{left:14px;transform:rotate(-8deg)}.evidence .tape.r{right:14px;transform:rotate(7deg)}
+.score-box{position:relative;margin:26px 0 8px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px}
+.score-box .label{grid-column:1/-1;font-weight:700;color:#556;letter-spacing:.2em;font-size:14px}
+.score{font-weight:900;font-size:clamp(64px,20vw,108px);line-height:1;color:var(--blood2);font-variant-numeric:tabular-nums}
+.score small{font-size:.42em;margin-left:2px}
+.meter{height:14px;background:#e2dccf;border-radius:99px;overflow:hidden;border:1px solid #cfc6b4;align-self:end;margin-bottom:14px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7d0610,#e01b26);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.stamp{position:absolute;right:4px;top:-6px;width:96px;height:96px;border:4px solid #d0101c;border-radius:50%;color:#d0101c;display:flex;align-items:center;justify-content:center;
+  font-family:var(--brush);font-size:22px;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp::after{content:"";position:absolute;inset:5px;border:2px solid #d0101c;border-radius:50%}
+.stamp.on{animation:stamp .35s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{opacity:.9;transform:rotate(-14deg) scale(1)}}
+.comment{font-family:var(--brush);font-size:clamp(22px,6.2vw,30px);line-height:1.5;padding:14px 16px;border-left:6px solid var(--blood2);background:rgba(255,255,255,.7);
+  opacity:0;transform:translateY(8px);transition:.5s}
+.comment.on{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px}
+.stats div{background:#fff;border:1px solid #ddd5c5;border-radius:10px;padding:10px 12px}
+.stats dt{font-size:11px;color:#667;letter-spacing:.08em}
+.stats dd{font-weight:900;font-size:20px;margin-top:2px}
+.stats .wide{grid-column:1/-1}
+.stats .wide dd{font-family:var(--brush);font-weight:400;font-size:18px}
+.share{margin-top:28px;padding-top:20px;border-top:2px dashed #c9bfae}
+.share h3{font-size:14px;letter-spacing:.2em;color:#556;margin-bottom:10px}
+#cardImg{display:block;width:100%;max-width:520px;margin:0 auto 16px;border-radius:10px;box-shadow:0 8px 26px rgba(20,25,40,.2)}
+.btns{display:grid;gap:10px;max-width:520px;margin:0 auto}
+.btns button{padding:16px;border-radius:12px;font-size:16px;font-weight:700}
+.btnX{background:#000;color:#fff;font-size:17px}
+.btnX .x{font-size:20px;margin-right:6px}
+.btnSave{background:#fff;color:var(--ink);border:2px solid var(--ink) !important}
+.stats .chars{font-family:var(--brush);font-weight:400;font-size:18px;display:flex;flex-wrap:wrap;gap:6px}
+.stats .chars span{display:inline-flex;align-items:baseline;gap:4px;padding:2px 8px;border-radius:6px;background:#f4f1ea;border:1px solid #ddd5c5}
+.stats .chars span small{font-family:var(--sans);font-size:11px;font-weight:700;color:#667}
+.stats .chars span.ok{border-color:#c3121d;color:#c3121d}
+.stats .chars span.bad{color:#8a93a6}
+#fCardImg{display:block;width:100%;max-width:520px;margin:0 auto 16px;border-radius:10px;box-shadow:0 8px 26px rgba(20,25,40,.2)}
+#btnNext{background:linear-gradient(180deg,#d01622,#7d0610);color:#fff;font-size:18px;padding:18px}
+.btn-sub{background:transparent;color:#556;border:1px solid #c9bfae !important}
+.next-top{max-width:520px;margin:22px auto 0}
+.next-top button{width:100%}
+/* final */
+.f-list{display:grid;gap:14px}
+.f-item{display:grid;grid-template-columns:minmax(0,1.25fr) 1fr;gap:14px;background:#fff;border:1px solid #ddd5c5;border-radius:12px;padding:10px;align-items:center;
+  box-shadow:0 4px 14px rgba(20,25,40,.08)}
+.f-item img{width:100%;display:block;border-radius:6px}
+.f-item .lab{font-family:var(--brush);font-size:16px}
+.f-item .lab small{font-family:var(--sans);font-size:11px;color:#667;margin-left:6px}
+.f-item .sc{font-weight:900;font-size:40px;line-height:1.1;color:var(--blood2)}
+.f-item .sc small{font-size:.5em}
+.f-item .od{font-size:12px;color:#556;margin-top:4px}
+.f-item .od b{font-family:var(--brush);font-weight:400;font-size:17px;color:var(--ink)}
+.f-item .cm{font-size:12px;color:#445;margin-top:4px;line-height:1.5}
+.f-item .vd{font-family:var(--brush);font-size:20px;color:var(--blood2);margin-top:2px}
+.f-item .vd.cold{color:#4a5468}
+.verdict{position:relative;margin:4px 0 20px;padding:12px 16px 14px;text-align:center;border:5px double currentColor;border-radius:6px;
+  color:var(--blood2);background:rgba(255,255,255,.8);opacity:0;transform:rotate(-1.2deg) scale(1.6)}
+.verdict.on{animation:vstamp .4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes vstamp{to{opacity:1;transform:rotate(-1.2deg) scale(1)}}
+.verdict small{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;color:#556}
+.verdict b{display:block;font-family:var(--brush);font-weight:400;font-size:clamp(38px,12vw,64px);line-height:1.25;letter-spacing:.06em}
+.verdict span{display:block;font-size:14px;color:#334;margin-top:2px}
+.verdict.cold{color:#4a5468}
+.rank{font-family:var(--brush);font-size:clamp(28px,8vw,40px);color:var(--ink);margin-top:4px}
+.rank small{font-size:.45em;color:#667;margin-right:8px;font-family:var(--sans);font-weight:700;letter-spacing:.1em}
+@media (max-width:480px){.f-item{grid-template-columns:1fr}}
+.share-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto 12px}
+.share-mode .sm{padding:10px 8px;border-radius:10px;font-size:14px;font-weight:900;color:#556;background:#fff;border:2px solid #ddd5c5 !important;line-height:1.3}
+.share-mode .sm small{display:block;font-size:11px;font-weight:500;color:#889;margin-top:2px}
+.share-mode .sm.on{color:#fff;background:#1b2130;border-color:#1b2130 !important}
+.share-mode .sm.on small{color:#c7cbd6}
+.note{font-size:12px;color:#667;text-align:center;margin-top:10px;min-height:1.4em}
+.note .x-link{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:8px;background:#000;color:#fff;font-weight:700;text-decoration:none}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%) translateY(20px);background:#1b2130;color:#fff;
+  padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:60;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<!-- ====== TITLE ====== -->
+<section id="title" class="screen active">
+  <svg class="drips" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#6d0309" d="M0 0h400v14c-12 0-14 30-22 30s-8-22-20-22-10 58-20 58-6-50-18-50-12 18-24 18-10-24-22-24-6 70-18 70-8-62-20-62-14 26-26 26-8-30-20-30-10 44-22 44-8-36-18-36-14 16-26 16-12-28-22-28-8 48-18 48-10-40-22-40-10 20-20 20-12-26-24-26-6 34-16 34S8 16 0 16z"/>
+  </svg>
+  <div class="t-inner">
+    <p class="t-pre">― 濒死的血字行动 ―</p>
+    <h1>临终<br>留言<small>DYING CALLIGRAPHY</small></h1>
+    <p class="t-lead">你被刺了。<br>留给你的时间，<b>只剩一点点</b>。<br>把凶手的名字，<em>用能读懂的字</em>留下。</p>
+    <ul class="t-rule">
+      <li>用手指／鼠标在地板上写下凶手的血字</li>
+      <li>手臂沉重，写不快</li>
+      <li>意识渐渐远去，视野变暗、开始摇晃</li>
+      <li>在看不见的情况下，写到完全偏离的地方</li>
+      <li>死后，警方从你的血字里追查凶手</li>
+    </ul>
+    <p class="t-pick">要在哪一起案件里被刺？</p>
+    <div class="t-stages" id="stageList"></div>
+    <button class="t-custom" id="btnCustom"><b>✍ 自定义案件</b><em>设置 ▶</em><span>留下想说的话，选想要的秒数（不做判定）</span></button>
+    <p class="t-note">※ 有声音（心跳・鉴识闪光）／横写・竖写・每两字一组，怎么写都OK</p>
+    <a class="t-more" href="https://red-freegames.github.io/">🎮 看看其他游戏</a>
+    <a class="fb-link" id="fbTitle" target="_blank" rel="noopener">💬 需求・Bug 报告点这里</a>
+    <footer class="site-foot">
+      <a class="coffee" href="https://buymeacoffee.com/red_freegames" target="_blank" rel="noopener">请开发者喝杯咖啡☕</a>
+      <span>欢迎直播・视频使用！也允许商用</span>      <a class="pv" href="https://red-freegames.github.io/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </footer>
+  </div>
+</section>
+
+<!-- ====== CUSTOM CASE SETUP ====== -->
+<section id="custom" class="screen">
+  <div class="cu-inner">
+    <h2>自定义案件</h2>
+    <p class="cu-lead">想留下的话，想留多久都可以。<br>哪怕是被你的推刺到，也想成为创作角色。</p>
+    <div class="cu-f">
+      <label for="cuText">想留下的话 <small id="cuCount">0 / 20文字</small></label>
+      <input type="text" id="cuText" maxlength="40" placeholder="例：凶手是老王" autocomplete="off">
+    </div>
+    <div class="cu-f">
+      <label for="cuVictim">受害者姓名 <small>可选 · 会记在鉴定书上</small></label>
+      <input type="text" id="cuVictim" maxlength="16" placeholder="例：名侦探" autocomplete="off">
+    </div>
+    <div class="cu-f">
+      <label for="cuSec">限时 <span class="cu-sec"><span id="cuSecV">10</span>秒</span></label>
+      <input type="range" id="cuSec" min="3" max="30" step="1" value="10">
+    </div>
+    <div class="cu-f">
+      <span class="lb">手臂沉重程度 <small>书写速度</small></span>
+      <div class="cu-lv" id="cuLv" role="radiogroup" aria-label="手臂沉重程度"></div>
+    </div>
+    <div class="cu-f">
+      <span class="lb">视野恶劣程度 <small>变暗的速度与摇晃</small></span>
+      <div class="cu-lv" id="cuVis" role="radiogroup" aria-label="视野恶劣程度"></div>
+    </div>
+    <p class="cu-note">※ 自定义案件不做 AI 鉴识解读。只鉴定「你想写的形状」，在摇晃的视野里还剩下多少，以「还原度」呈现。<br>※ 不会计入记录（最高纪录）。</p>
+    <div class="cu-btns">
+      <button id="cuGo" disabled>被刺 ▶</button>
+      <button id="cuLink">复制用这个设置能玩的 URL</button>
+      <button id="cuBack">回到案件列表</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== GAME ====== -->
+<section id="game" class="screen">
+  <div id="stage">
+    <canvas id="bg"></canvas>
+    <canvas id="ink"></canvas>
+    <canvas id="pen"></canvas>
+  </div>
+  <div id="fog"></div>
+  <canvas id="noise"></canvas>
+  <div id="dark"></div>
+  <div id="tunnel"></div>
+  <div id="hurt"></div>
+  <div id="hud"><span class="heart" id="heart">❤️</span><div id="life"><i id="lifeFill"></i></div><span id="timer">15.0</span></div>
+  <div id="hudOdai"></div>
+  <div id="slow">手……臂……好沉……！</div>
+  <div id="msg"></div>
+  <div id="ready">
+    <span class="stage-no" id="stageNo">第一起案件</span>
+    <span class="odai-label" id="stageType">凶手的名字（汉字 3 字）</span>
+    <div class="odai-big" id="odai2"></div>
+    <p>碰到地板的瞬间，<br>最后的<b id="stageSec">5</b>秒开始……</p>
+    <small>手臂沉重，写不快／就算松开手指，时间也不会停</small>
+  </div>
+  <div id="black"><p id="dokun"></p></div>
+</section>
+
+<div id="flash"></div>
+
+<!-- ====== RESULT ====== -->
+<section id="result" class="screen">
+  <div class="r-wrap">
+    <header class="r-head">
+      <div><span class="badge" id="rBadge">鉴识科 第七股</span><h2>临终留言鉴定书</h2></div>
+      <p class="case" id="caseInfo"></p>
+    </header>
+    <div class="verdict" id="verdict"><small>搜查结果</small><b id="vText"></b><span id="vSub"></span></div>
+    <figure class="evidence" id="evidence">
+      <span class="tape l"></span><span class="tape r"></span>
+      <img id="evImg" alt="现场地板上留下的血字全貌">
+      <figcaption id="evCap"></figcaption>
+    </figure>
+    <div class="score-box">
+      <div class="label" id="scoreLabel">解读率（AI 鉴识）</div>
+      <div class="score"><span id="scoreNum">0</span><small>%</small></div>
+      <div class="meter"><i id="meterFill"></i></div>
+      <div class="stamp" id="stamp">已鉴定</div>
+    </div>
+    <p class="comment" id="comment"></p>
+    <dl class="stats">
+      <div><dt>字形稳定度</dt><dd id="stShape">-</dd></div>
+      <div><dt>字与字的相对位置</dt><dd id="stLayout">-</dd></div>
+      <div><dt id="stCountL">笔画数（标准）</dt><dd id="stCount">-</dd></div>
+      <div><dt>书写方式（自动判定）</dt><dd id="stDir">-</dd></div>
+      <div class="wide"><dt>单字可读度</dt><dd id="stChars" class="chars">-</dd></div>
+      <div class="wide"><dt>AI 鉴识的解读</dt><dd id="stGuess">-</dd></div>
+      <div class="wide"><dt id="stOdaiL">本人想写的名字（题面）</dt><dd id="stOdai">-</dd></div>
+    </dl>
+    <div class="next-top btns">
+      <button id="btnNext">下一起案件 ▶</button>
+      <button id="btnRetry" class="btn-sub">重做这起案件（换个人）</button>
+      <button id="btnSelect" class="btn-sub">重新选择案件</button>
+    </div>
+    <div class="share">
+      <h3>社交分享卡片</h3>
+      <div class="share-mode" role="radiogroup" aria-label="分享方式">
+        <button class="sm on" data-mode="answer" role="radio" aria-checked="true">带答案分享<small>和题面对照，享受落差</small></button>
+        <button class="sm" data-mode="quiz" role="radio" aria-checked="false">以谜题形式发布<small>隐去名字，只给提示</small></button>
+      </div>
+      <img id="cardImg" alt="用于分享的卡片图片">
+      <div class="btns">
+        <button class="btnX"><span class="x">𝕏</span>，让警察（大家）来解读</button>
+        <button class="btnSave">保存卡片图片</button>
+        <a class="btn-more" href="https://red-freegames.github.io/">🎮 看看其他游戏</a>
+      </div>
+      <p class="note"></p>
+      <a class="fb-link r" id="fbResult" target="_blank" rel="noopener">💬 需求・Bug 报告点这里</a>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* stages (each one is played on its own):
+   sec = time to live, sway = how hard the dying vision drifts & darkens,
+   speed = max arm speed (screen-short-side per second), len = ink length (in screen short sides) a full name needs,
+   odai = [name, standard stroke count] — the judge compares your stroke count with the real one */
+const STAGES = [
+  { name: '第一起案件', sec: 10, type: '汉字3字', sway: 0.6, speed: 1.3, len: 2.5,
+    odai: [['东方冉', 14], ['任乐光', 17], ['姚宁川', 17], ['王英文', 17], ['罗云业', 17], ['郑乐川', 17], ['陈宁木', 17], ['公孙怡', 18], ['卢秀红', 18], ['孙安军', 18]] },
+  { name: '第二起案件', sec: 13, type: '汉字3字', sway: 0.9, speed: 1.3, len: 2.79,
+    odai: [['西门涛', 19], ['卢敏月', 20], ['朱安明', 20], ['赵安东', 20], ['刘峰石', 21], ['孟安轩', 21], ['曾华川', 21], ['田海屹', 21], ['陆宁思', 21], ['崔安甘', 22], ['徐芳日', 22], ['端木云', 22], ['司徒凯', 23], ['李雪东', 23], ['钟娟云', 23]] },
+  { name: '第三起案件', sec: 18, type: '汉字3字', sway: 1.0, speed: 1.05, len: 2.87,
+    odai: [['东方洋', 18], ['于妍青', 18], ['宇文和', 18], ['王峰文', 18], ['姜安心', 19], ['冯思沛', 21], ['曹亦心', 21], ['罗妍光', 21], ['西门雅', 21], ['宋航业', 22], ['徐华红', 22], ['朱林宜', 22], ['韩乐冬', 22], ['司徒欣', 23], ['尉迟仪', 23], ['张峰安', 23], ['曾秀月', 23], ['杜伟峰', 23], ['欧阳珍', 23], ['独孤安', 23], ['蒋宁礼', 23], ['袁秀刚', 23], ['袁航川', 23], ['陆淇生', 23], ['南宫伟', 24], ['周泽昕', 24], ['孟雅云', 24], ['徐勇央', 24], ['拓跋云', 24], ['汪洋易', 24], ['皇甫怡', 24], ['石勇烨', 24], ['端木亦', 24], ['肖思林', 24], ['董宇半', 24], ['赵雪文', 24], ['邓静平', 24], ['郑峰石', 24], ['长孙瑶', 24], ['高英冬', 24]] },
+  { name: '第四起案件', sec: 16, type: '汉字4字', sway: 1.25, speed: 1.55, len: 3.92,
+    odai: [['东方妍芳', 24], ['公孙安勇', 25], ['吕桂宁文', 25], ['西门锋冉', 26], ['丁妍英勇', 27], ['令狐宁浩', 28], ['南宫安乐', 29], ['令狐宁葳', 30], ['司马妍瑾', 30], ['孙亦瑞东', 30], ['长孙瑶伟', 30], ['于煜宁健', 31], ['公孙澜伟', 31], ['司徒晓亦', 31], ['田安宸涛', 31], ['钟离云秀', 31], ['上官娟雪', 32], ['东方锋康', 32], ['南宫彤秀', 32], ['宋琳云洋', 32], ['杜宇安瑜', 32], ['长孙睿芳', 32], ['叶煜健白', 33], ['拓跋林乐', 33], ['拓跋秀华', 33], ['独孤浩安', 33], ['皇甫秀悦', 33], ['上官娟筱', 34], ['夏侯欣妍', 34], ['独孤泽柔', 34], ['皇甫英思', 34], ['端木泽怡', 34], ['西门豪祥', 34], ['鲜于亦祥', 34], ['于煜静乐', 35], ['夏侯凯杰', 35], ['欧阳凯萱', 35], ['白嘉雅木', 35], ['钟离妍泽', 35], ['刘欣娟琪', 36], ['叶煜林振', 36], ['尉迟晓和', 36], ['欧阳晓雅', 36], ['端木敏妍', 36], ['鲜于晓玲', 36]] },
+];
+// standard stroke counts of every kanji used in the names (the judge compares your strokes with these)
+const KANJI_STROKES = {};
+[
+  [2, '丁'], [3, '上于川门马'], [4, '云公心文方日月木王长'], [5, '业东乐令仪冉冬冯半卢叶司央宁平甘生田白石邓'], [6, '亦任伟光军刘刚华吕孙宇安屹朱礼红西阳'], [7, '妍宋张彤李杜汪沛甫秀肖轩迟陆'],
+  [8, '凯周和孟孤官宜怡拓明易昕杰林欣欧泽狐罗芳陈青'], [9, '侯勇南姚姜宫思柔洋独玲珍皇英赵郑钟'], [10, '健夏娟宸峰徐徒悦振晓桂浩海涛烨航袁高'], [11, '尉崔康敏曹淇祥离雪'], [12, '曾琪琳葳蒋跋锋雅韩'], [13, '煜瑜瑞筱萱董'],
+  [14, '嘉瑶睿端豪静鲜'], [15, '澜瑾']
+].forEach(([n, s]) => { for (const ch of s) KANJI_STROKES[ch] = n; });
+const strokesOf = name => [...name].reduce((a, ch) => a + (KANJI_STROKES[ch] || 8), 0);
+let stageIdx = 0, T = STAGES[0].sec, odaiStrokes = 0;
+// custom case: the player sets the words, the time and how heavy the arm is (no AI decoding)
+let customStage = null;
+// arm = how fast the hand can move / vision = how much the floor sways and how soon (and how far) the world goes dark
+const CUSTOM_LEVELS = [
+  { label: '手臂有点沉', speed: 0.95 },
+  { label: '手臂很沉', speed: 0.85 },
+  { label: '手臂非常沉', speed: 0.7 },
+];
+const CUSTOM_VISION = [
+  // d = share of the time that stays clear before it starts to dim, cap = how far it gets (1 = all the way to black)
+  // blink = how often the momentary blackouts come (1 = as in the normal cases)
+  { label: '稍微模糊', sway: 0.6, vis: { d: 0.35, cap: 0.72, blink: 0.25 } },
+  { label: '变暗并摇晃', sway: 0.9, vis: { d: 0.15, cap: 0.88, blink: 0.6 } },
+  { label: '沉入黑暗', sway: 1.25, vis: { d: 0, cap: 1, blink: 1 } },
+];
+// how far the vision has gone (0 = clear … 1 = nearly black); the normal cases follow the time as it is
+const visP = t => { const v = lvl().vis; return v ? clamp((t - v.d) / (1 - v.d), 0, 1) * v.cap : t; };
+const CUSTOM_MAX = 20, CUSTOM_SEC = [3, 30];
+const lvl = () => customStage || STAGES[stageIdx];
+// a finger writes far more naturally than a mouse, so touch play gets a heavier handicap
+const TOUCH = { sway: 1.4, speed: 0.8 };
+let touchMode = matchMedia("(pointer: coarse)").matches;
+const swayOf = () => lvl().sway * (touchMode ? TOUCH.sway : 1);
+const speedOf = () => lvl().speed * (touchMode ? TOUCH.speed : 1);
+
+/* ---------- elements ---------- */
+const scr = { title: $('#title'), custom: $('#custom'), game: $('#game'), result: $('#result') };
+const game = $('#game'), stage = $('#stage');
+const bg = $('#bg'), ink = $('#ink'), pen = $('#pen'), noise = $('#noise');
+const bctx = bg.getContext('2d'), ictx = ink.getContext('2d'), pctx = pen.getContext('2d'), nctx = noise.getContext('2d');
+const fog = $('#fog'), tunnel = $('#tunnel'), hud = $('#hud'), msg = $('#msg'), ready = $('#ready'), dark = $('#dark');
+const black = $('#black'), dokun = $('#dokun'), flash = $('#flash'), hurt = $('#hurt');
+
+/* ---------- state ---------- */
+let W, H, M, DPR, base, brush;           // M = floor margin beyond the screen (the view sways)
+let state = 'title'; // title | ready | play | dying | result | final
+let t0 = 0, elapsed = 0;
+let raw = { x: 0, y: 0 }, hasPointer = false, down = false;
+let hand = { x: 0, y: 0 }, lag = 0, lastFrame = 0; // speed-limited arm position (screen space)
+let strokes = [], cur = null, last = null, lastMid = null, curW = 0, strokeColor = '';
+let drips = [];
+let bbox;
+// the dying player's view of the floor: drifts, tilts, lurches. Ink lands in floor space.
+let view = { x: 0, y: 0, rot: 0, s: 1, lx: 0, ly: 0, lvx: 0, lvy: 0, ph: [], A: 0, maxD: 0 };
+let blink = null;
+let nextBeat = 0, pulse = 0, tun = { x: 0, y: 0 };
+let msgPhase = 0, odai = '';
+let result = null, cardCanvas = null, evCanvas = null;
+let shareCtx = null; // { canvas, blob, text, name }
+let noiseImg = null, frame = 0, lastNoise = 0;
+// fs = this frame's length in 60fps frames. Every per-frame chance, decay and step below is tuned
+// for 60fps and scaled by fs, so 120/144/240Hz screens get the same blackouts and sway as 60Hz ones
+let fs = 1;
+const perFrame = q => q * fs;                    // chance per 60fps frame -> chance this frame
+const decay = k => Math.pow(k, fs);              // decay per 60fps frame -> decay this frame
+
+function show(name) {
+  for (const k in scr) scr[k].classList.toggle('active', k === name);
+}
+
+/* ---------- audio ---------- */
+let AC = null, master = null, tinn = null, nbuf = null;
+function initAudio() {
+  try {
+    if (!AC) {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+      nbuf = AC.createBuffer(1, AC.sampleRate * 1, AC.sampleRate);
+      const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (AC.state === 'suspended') AC.resume();
+  } catch (e) { AC = null; }
+}
+function noiseHit(at, dur, type, freq, vol, q = 1) {
+  const s = AC.createBufferSource(); s.buffer = nbuf;
+  const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(at, rnd(0.5)); s.stop(at + dur + 0.05);
+}
+function thump(at, vol) {
+  const g = AC.createGain(), f = AC.createBiquadFilter();
+  f.type = 'lowpass'; f.frequency.value = 260;
+  g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + 0.32);
+  for (const [type, f0, f1, m] of [['sine', 78, 38, 1], ['triangle', 150, 70, 0.55]]) {
+    const o = AC.createOscillator(), og = AC.createGain(); o.type = type; og.gain.value = m;
+    o.frequency.setValueAtTime(f0, at); o.frequency.exponentialRampToValueAtTime(f1, at + 0.2);
+    o.connect(og); og.connect(f); o.start(at); o.stop(at + 0.36);
+  }
+  f.connect(g); g.connect(master);
+  noiseHit(at, 0.06, 'lowpass', 380, vol * 0.35);
+}
+function heartbeat(vol) {
+  if (!AC) return;
+  const t = AC.currentTime + 0.01;
+  thump(t, vol); thump(t + 0.27, vol * 0.62);
+}
+function sfxStab() {
+  if (!AC) return;
+  const t = AC.currentTime + 0.01;
+  noiseHit(t, 0.28, 'lowpass', 900, 0.7);
+  noiseHit(t, 0.05, 'highpass', 3000, 0.35);
+  thump(t + 0.02, 1);
+}
+function tinnitus(on) {
+  if (!AC) return;
+  if (on && !tinn) {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = 5100; g.gain.value = 0.0001;
+    o.connect(g); g.connect(master); o.start();
+    tinn = { o, g };
+  } else if (!on && tinn) {
+    try { tinn.o.stop(); } catch (e) {}
+    tinn = null;
+  }
+}
+function sfxFlashCharge() {
+  if (!AC) return;
+  const t = AC.currentTime + 0.01, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(6500, t + 0.55);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.1); g.gain.linearRampToValueAtTime(0.0001, t + 0.58);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.6);
+}
+function sfxShutter() {
+  if (!AC) return;
+  const t = AC.currentTime + 0.01;
+  noiseHit(t, 0.05, 'bandpass', 2500, 0.9, 0.8);
+  noiseHit(t + 0.075, 0.06, 'bandpass', 1600, 0.6, 0.8);
+  noiseHit(t, 0.35, 'highpass', 5000, 0.12);
+}
+const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+/* ---------- setup ---------- */
+// Browsers refuse canvases that are too big (iOS/iPadOS Safari: ~16.7M pixels each, plus a cap on
+// total canvas memory) and then silently draw NOTHING: the floor goes black and the ink vanishes,
+// while the judge still scores the recorded strokes. So each floor canvas gets a pixel budget,
+// is tested after sizing, and the resolution drops until drawing really works.
+const CANVAS_BUDGET = 5e6;   // pixels per floor canvas (3 of them ≈ 60 MB)
+let canvasBroken = false;
+// test pixel is copied into a tiny separate canvas and read there: reading pixels straight back
+// from the big floor canvases can make Chrome move them off the GPU (slower drawing)
+const probeCtx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+probeCtx.canvas.width = probeCtx.canvas.height = 1;
+function canvasWorks(c, ctx) {
+  try {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#010203'; ctx.fillRect(0, 0, 1, 1);
+    probeCtx.clearRect(0, 0, 1, 1);
+    probeCtx.drawImage(c, 0, 0, 1, 1, 0, 0, 1, 1);
+    const d = probeCtx.getImageData(0, 0, 1, 1).data;
+    ctx.clearRect(0, 0, 1, 1);
+    return d[0] === 1 && d[1] === 2 && d[2] === 3 && d[3] === 255;
+  } catch (e) { return false; }
+}
+function setup() {
+  W = window.innerWidth; H = window.innerHeight; base = Math.min(W, H);
+  M = Math.round(base * 0.35);
+  brush = clamp(base * 0.021, 5, 16);
+  const FW = W + 2 * M, FH = H + 2 * M;
+  // the budget only trims high-density screens (tablets, Retina); it never goes below 1x on its own,
+  // so big PC monitors stay as sharp as before. Below 1x happens only if the browser really fails.
+  const dpr0 = Math.min(2, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(CANVAS_BUDGET / (FW * FH))));
+  const size = () => {
+    for (const c of [bg, ink, pen]) {
+      c.width = Math.max(1, Math.round(FW * DPR)); c.height = Math.max(1, Math.round(FH * DPR));
+      c.style.width = FW + 'px'; c.style.height = FH + 'px';
+      c.style.left = -M + 'px'; c.style.top = -M + 'px';
+    }
+  };
+  // floor canvases extend M beyond the screen on every side; floor coords = screen coords at rest
+  DPR = dpr0;
+  for (let tries = 0; ; tries++) {
+    size();
+    canvasBroken = ![[bg, bctx], [ink, ictx], [pen, pctx]].every(([c, ctx]) => canvasWorks(c, ctx));
+    if (!canvasBroken || tries >= 6) break;
+    DPR *= 0.6;   // too big for this browser: try again smaller
+  }
+  // still broken at every size: these canvases are useless here, so shrink them to almost nothing and
+  // give the memory back — the result photo and the share cards need it (the photo is rebuilt from the strokes)
+  if (canvasBroken) { DPR = dpr0; for (const c of [bg, ink, pen]) c.width = c.height = 1; }
+  for (const ctx of [bctx, ictx, pctx]) ctx.setTransform(DPR, 0, 0, DPR, M * DPR, M * DPR);
+  const nw = 140, nh = Math.max(1, Math.round(140 * H / W));
+  noise.width = nw; noise.height = nh; noiseImg = nctx.createImageData(nw, nh);
+  drawFloor();
+}
+function drawFloor() {
+  const g = bctx, X0 = -M, Y0 = -M, FW = W + 2 * M, FH = H + 2 * M;
+  g.fillStyle = '#d8cbb0'; g.fillRect(X0, Y0, FW, FH);
+  const pw = clamp(base * 0.2, 60, 140);
+  for (let x = X0 - rnd(pw); x < X0 + FW; x += pw) {
+    const l = 68 + rnd(-4, 5);
+    g.fillStyle = `hsl(${34 + rnd(-3, 3)},${26 + rnd(-4, 4)}%,${l}%)`;
+    g.fillRect(x, Y0, pw, FH);
+    g.lineWidth = 1;
+    for (let k = 0; k < 9; k++) {
+      g.strokeStyle = `rgba(90,60,30,${rnd(0.03, 0.09)})`;
+      g.beginPath();
+      const gx = x + rnd(pw), amp = rnd(1, 5), fr = rnd(0.004, 0.02), ph = rnd(6);
+      for (let y = Y0; y <= Y0 + FH; y += 8) g.lineTo(gx + Math.sin(y * fr + ph) * amp, y);
+      g.stroke();
+    }
+    g.fillStyle = 'rgba(60,40,20,.35)'; g.fillRect(x, Y0, 1.5, FH);
+    for (let c = 0; c < 2; c++) g.fillRect(x, Y0 + rnd(FH), pw, 1.2);
+  }
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = `rgba(${rnd() < .5 ? '60,40,20' : '255,255,255'},${rnd(0.03, 0.08)})`;
+    g.fillRect(X0 + rnd(FW), Y0 + rnd(FH), rnd(1, 2.5), rnd(1, 2.5));
+  }
+  const vg = g.createRadialGradient(W / 2, H / 2, base * 0.2, W / 2, H / 2, Math.hypot(FW, FH) * 0.6);
+  vg.addColorStop(0, 'rgba(255,240,210,.12)'); vg.addColorStop(1, 'rgba(40,20,0,.3)');
+  g.fillStyle = vg; g.fillRect(X0, Y0, FW, FH);
+}
+
+/* ---------- view (what the dying eyes see) ---------- */
+// screen -> floor: inverse of CSS "translate(view) rotate(rot) scale(s)" around the screen centre
+function toFloor(sx, sy) {
+  const cx = W / 2, cy = H / 2, x = sx - cx - view.x, y = sy - cy - view.y;
+  const c = Math.cos(view.rot), s = Math.sin(view.rot);
+  return { x: cx + (x * c + y * s) / view.s, y: cy + (-x * s + y * c) / view.s };
+}
+function lurch(mag) {
+  const a = rnd(Math.PI * 2);
+  view.lvx += Math.cos(a) * mag * 0.1; view.lvy += Math.sin(a) * mag * 0.1;
+}
+function updateView(now) {
+  const p = state === 'play' ? visP(clamp(elapsed / T, 0, 1)) : 0, sw = swayOf();
+  const t = now / 1000, ph = view.ph;
+  const A = base * (0.004 + 0.15 * Math.pow(p, 1.4)) * sw;
+  view.A = A;
+  // dizzy spells: the whole floor slides away, then slowly drifts back
+  if (state === 'play' && rnd() < perFrame((0.002 + 0.025 * p * p) * sw)) lurch(A * rnd(0.6, 1.4));
+  const kv = decay(0.9), kl = decay(0.992);
+  view.lvx *= kv; view.lvy *= kv;
+  view.lx = view.lx * kl + view.lvx * fs; view.ly = view.ly * kl + view.lvy * fs;
+  view.x = A * (Math.sin(t * 0.53 + ph[0]) * 0.6 + Math.sin(t * 1.27 + ph[1]) * 0.4) + view.lx;
+  view.y = A * (Math.sin(t * 0.47 + ph[2]) * 0.6 + Math.sin(t * 1.09 + ph[3]) * 0.4) + view.ly + base * 0.05 * p * p * sw;
+  view.rot = (Math.sin(t * 0.41 + ph[4]) * 0.7 + Math.sin(t * 0.93 + ph[5]) * 0.3) * (0.004 + 0.12 * Math.pow(p, 1.5)) * sw;
+  view.s = 1.03 + (0.04 * Math.sin(t * 0.7 + ph[0]) + 0.03) * p * sw + 0.012 * pulse;
+  stage.style.transform = `translate(${view.x.toFixed(2)}px,${view.y.toFixed(2)}px) rotate(${view.rot.toFixed(4)}rad) scale(${view.s.toFixed(4)})`;
+}
+
+/* ---------- drawing (floor space) ---------- */
+function extend(x, y, r) {
+  bbox.x0 = Math.min(bbox.x0, x - r); bbox.y0 = Math.min(bbox.y0, y - r);
+  bbox.x1 = Math.max(bbox.x1, x + r); bbox.y1 = Math.max(bbox.y1, y + r);
+}
+function beginStroke(now) {
+  cur = []; strokes.push(cur); last = null;
+  const r = Math.round(rnd(105, 140)), b = Math.round(rnd(8, 20));
+  strokeColor = `rgba(${r},${Math.round(rnd(0, 6))},${b},0.92)`;
+  hand = { x: raw.x, y: raw.y }; lag = 0;
+  const f = toFloor(hand.x, hand.y);
+  addPoint(f.x, f.y, hand.x, hand.y, now);
+}
+function endStroke() {
+  if (last && rnd() < 0.45) spawnDrip(last.x, last.y, rnd(0.6, 1.2));
+  cur = null; last = null;
+}
+function dot(x, y, r, col) {
+  ictx.fillStyle = col; ictx.beginPath(); ictx.arc(x, y, r, 0, Math.PI * 2); ictx.fill();
+}
+// (x,y) = where the ink lands on the floor, (sx,sy) = where you meant it on screen
+function addPoint(x, y, sx, sy, now) {
+  if (!cur) return;
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(sx) || !Number.isFinite(sy)) return; // never store a broken point
+  x = clamp(x, -M, W + M); y = clamp(y, -M, H + M);
+  view.maxD = Math.max(view.maxD, Math.hypot(x - sx, y - sy));
+  if (!last) {
+    last = { x, y, t: now }; lastMid = { x, y }; curW = brush * 1.15;
+    dot(x, y, curW * 0.55, strokeColor); cur.push({ x, y, sx, sy }); extend(x, y, curW);
+    if (rnd() < 0.5) spawnDrip(x, y, rnd(0.5, 1));
+    return;
+  }
+  const dx = x - last.x, dy = y - last.y, d = Math.hypot(dx, dy);
+  if (d < 1.2) {
+    // pen resting: blood pools & may drip
+    if (now - last.t > 260 && rnd() < perFrame(0.04)) { spawnDrip(x, y, rnd(0.7, 1.3)); last.t = now; }
+    return;
+  }
+  const dt = Math.max(1, now - last.t), v = d / dt;
+  const vr = v / (base * speedOf() / 1000);   // 1 = arm at full speed
+  const target = brush * clamp(1.2 - vr * 0.25, 0.9, 1.25);
+  curW += (target - curW) * 0.3;
+  const mid = { x: (last.x + x) / 2, y: (last.y + y) / 2 };
+  ictx.strokeStyle = strokeColor; ictx.lineWidth = curW; ictx.lineCap = 'round'; ictx.lineJoin = 'round';
+  ictx.beginPath(); ictx.moveTo(lastMid.x, lastMid.y); ictx.quadraticCurveTo(last.x, last.y, mid.x, mid.y); ictx.stroke();
+  lastMid = mid; last = { x, y, t: now };
+  cur.push({ x, y, sx, sy }); extend(x, y, curW);
+}
+function spawnDrip(x, y, s) {
+  drips.push({ x, y, w: brush * rnd(0.35, 0.6) * s, life: base * rnd(0.02, 0.09) * s, vy: rnd(0.25, 0.7), col: strokeColor || 'rgba(120,0,10,.92)' });
+}
+function updateDrips() {
+  for (let i = drips.length - 1; i >= 0; i--) {
+    const d = drips[i];
+    const ny = d.y + d.vy * (0.6 + rnd(0.8)) * fs, nx = d.x + rnd(-0.15, 0.15) * Math.sqrt(fs);
+    ictx.strokeStyle = d.col; ictx.lineWidth = d.w; ictx.lineCap = 'round';
+    ictx.beginPath(); ictx.moveTo(d.x, d.y); ictx.lineTo(nx, ny); ictx.stroke();
+    d.life -= ny - d.y; d.x = nx; d.y = ny; d.w *= decay(0.997);
+    extend(nx, ny, d.w);
+    if (d.life <= 0 || ny > H + M) { dot(nx, ny, d.w * 0.75, d.col); drips.splice(i, 1); }
+  }
+}
+
+/* ---------- pen cursor (floor space, so it sits under the finger) ---------- */
+function drawPen() {
+  pctx.clearRect(-M, -M, W + 2 * M, H + 2 * M);
+  if (!(state === 'play' || state === 'ready') || !hasPointer) return;
+  const f = toFloor(down ? hand.x : raw.x, down ? hand.y : raw.y), x = f.x, y = f.y;
+  if (down && lag > brush * 1.5) {
+    // the finger ran ahead: show where you WANT to go, tethered to the slow pen
+    const r = toFloor(raw.x, raw.y);
+    pctx.setLineDash([4, 6]); pctx.strokeStyle = 'rgba(255,255,255,.7)'; pctx.lineWidth = 1.5;
+    pctx.beginPath(); pctx.moveTo(x, y); pctx.lineTo(r.x, r.y); pctx.stroke();
+    pctx.setLineDash([]);
+    pctx.strokeStyle = 'rgba(255,255,255,.8)';
+    pctx.beginPath(); pctx.arc(r.x, r.y, brush * 0.9, 0, Math.PI * 2); pctx.stroke();
+  }
+  if (down) {
+    pctx.fillStyle = 'rgba(150,0,10,.95)';
+    pctx.beginPath(); pctx.arc(x, y, curW * 0.6 + 1, 0, Math.PI * 2); pctx.fill();
+    pctx.strokeStyle = 'rgba(255,255,255,.55)'; pctx.lineWidth = 1.5;
+    pctx.beginPath(); pctx.arc(x, y, curW * 0.6 + 6, 0, Math.PI * 2); pctx.stroke();
+  } else {
+    pctx.strokeStyle = 'rgba(120,0,10,.8)'; pctx.lineWidth = 2;
+    pctx.beginPath(); pctx.arc(x, y, brush * 0.7, 0, Math.PI * 2); pctx.stroke();
+    pctx.fillStyle = 'rgba(120,0,10,.8)';
+    pctx.beginPath(); pctx.arc(x, y, 2, 0, Math.PI * 2); pctx.fill();
+  }
+}
+
+/* ---------- vision effects ---------- */
+function setMsg(t) { msg.style.opacity = 0; setTimeout(() => { msg.textContent = t; msg.style.opacity = 1; }, 200); }
+function renderNoise() {
+  const d = noiseImg.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = Math.random() * 255;
+    d[i] = v; d[i + 1] = v * 0.25; d[i + 2] = v * 0.25; d[i + 3] = 255;
+  }
+  nctx.putImageData(noiseImg, 0, 0);
+}
+function updateFx(now) {
+  // the life bar follows the real time; every vision effect follows how far the vision has gone
+  const pt = clamp(elapsed / T, 0, 1), r = 1 - pt, p = visP(pt), sw = swayOf();
+  const kDark = Math.pow(p, 1.15);                 // steadily going dark from the first second
+  const k1 = clamp((p - 0.25) / 0.75, 0, 1);       // tunnel vision
+  const k2 = clamp((p - 0.45) / 0.55, 0, 1);       // blur, own ink fading
+  const k3 = clamp((p - 0.75) / 0.25, 0, 1);       // red haze, noise, almost nothing left
+
+  // heartbeat: racing, then failing; late beats knock the view
+  if (elapsed >= nextBeat) {
+    const interval = k3 > 0 ? lerp(0.6, 1.1, k3) : lerp(0.95, 0.6, k1);
+    nextBeat = elapsed + interval;
+    if (p > 0.2) {
+      heartbeat(0.25 + 0.5 * k1 - 0.2 * k3); pulse = 1;
+      if (k1 > 0.3) vib(30);
+      if (p > 0.5) lurch(view.A * 0.5);
+    }
+  }
+  pulse *= decay(0.9);
+
+  // blackouts: consciousness flickers out for a moment, and the world has moved when it returns
+  if (!blink && p > 0.25 && rnd() < perFrame((0.003 + 0.022 * p * p) * sw * (lvl().vis ? lvl().vis.blink : 1))) {
+    blink = { t: now, d: (0.25 + 0.75 * p) * 1000 };
+    lurch(view.A * 1.5);
+  }
+  let bAmt = 0;
+  if (blink) {
+    const k = (now - blink.t) / blink.d;
+    if (k >= 1) blink = null; else bAmt = Math.pow(Math.sin(Math.PI * k), 0.6);
+  }
+  dark.style.opacity = clamp(0.6 * kDark * Math.min(1, sw + 0.2) + bAmt, 0, 0.98).toFixed(3);
+
+  // tunnel follows where you stare (the pen)
+  const tx = down ? hand.x : W / 2, ty = down ? hand.y : H / 2;
+  const kt = 1 - decay(0.94);
+  tun.x = lerp(tun.x, tx, kt); tun.y = lerp(tun.y, ty, kt);
+  if (k1 > 0) {
+    const e = k1 * k1 * (3 - 2 * k1);
+    const R = lerp(Math.hypot(W, H) * 0.55, base * 0.09, e) * (1 - 0.08 * pulse);
+    tunnel.style.background =
+      `radial-gradient(circle at ${tun.x}px ${tun.y}px, rgba(0,0,0,0) ${R}px, rgba(12,0,0,${0.55 + 0.3 * k1}) ${R * 1.35 + base * 0.08}px, rgba(4,0,0,${0.85 + 0.15 * k1}) ${R * 1.9 + base * 0.25}px)`;
+  } else tunnel.style.background = 'none';
+
+  stage.style.filter = (k2 > 0 || kDark > 0)
+    ? `blur(${(k2 * 7 + k3 * 5).toFixed(2)}px) saturate(${(1 - 0.5 * kDark + k3 * 0.9).toFixed(3)}) sepia(${(k3 * 0.4).toFixed(3)})`
+    : 'none';
+  ink.style.opacity = (1 - 0.35 * k2 - 0.5 * k3).toFixed(3);
+  pen.style.opacity = (1 - 0.5 * k3).toFixed(3);
+  fog.style.opacity = (0.12 * k1 + 0.75 * k3).toFixed(3);
+  noise.style.opacity = (k3 * 0.5).toFixed(3);
+  if (k3 > 0) {
+    if (now - lastNoise >= 30) { lastNoise = now; renderNoise(); }   // ~30 times a second on any screen
+    if (tinn) tinn.g.gain.setTargetAtTime(0.004 + 0.03 * k3, AC.currentTime, 0.1);
+    else tinnitus(true);
+  }
+
+  // HUD
+  $('#lifeFill').style.transform = `scaleX(${r})`;
+  $('#timer').textContent = Math.max(0, T - elapsed).toFixed(1);
+  $('#heart').style.transform = `scale(${1 + 0.35 * pulse})`;
+  if (msgPhase === 0 && p > 0.15) { msgPhase = 1; setMsg('眼睛……看不清了……'); }
+  if (msgPhase === 1 && p >= 0.45) { msgPhase = 2; setMsg('地板……在晃……'); }
+  if (msgPhase === 2 && p >= 0.75) { msgPhase = 3; setMsg('写到哪里……去了……？'); }
+}
+
+/* ---------- flow ---------- */
+function resetGame() {
+  setup();
+  ictx.clearRect(-M, -M, W + 2 * M, H + 2 * M);
+  strokes = []; cur = null; last = null; drips = []; blink = null;
+  bbox = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  view = { x: 0, y: 0, rot: 0, s: 1, lx: 0, ly: 0, lvx: 0, lvy: 0, ph: Array.from({ length: 6 }, () => rnd(6.28)), A: 0, maxD: 0 };
+  elapsed = 0; nextBeat = 0; pulse = 0; msgPhase = 0; down = false;
+  tun = { x: W / 2, y: H / 2 };
+  stage.style.filter = 'none'; stage.style.transform = 'none';
+  ink.style.opacity = 1; pen.style.opacity = 1; fog.style.opacity = 0; noise.style.opacity = 0; dark.style.opacity = 0;
+  tunnel.style.background = 'none';
+  black.classList.remove('on'); dokun.textContent = ''; dokun.classList.remove('beat');
+  msg.textContent = ''; msg.style.opacity = 1;
+  const st = lvl();
+  T = st.sec;
+  $('#lifeFill').style.transform = 'scaleX(1)'; $('#timer').textContent = T.toFixed(1);
+  $('#stageNo').textContent = st.name;
+  $('#stageType').textContent = st.custom ? `想留下的话（${st.type}）` : `凶手的名字（${st.type}）`;
+  $('#odai2').textContent = odai;
+  // long words shrink so they stay on one line on a phone
+  const nlen = [...odai].length, o2 = $('#odai2').style;
+  // (over 12 characters the words go on two lines)
+  o2.maxWidth = '';
+  if (nlen > 12) { const per = Math.ceil(nlen / 2); o2.fontSize = `clamp(18px,${Math.floor(70 / per)}vw,52px)`; o2.letterSpacing = '.04em'; o2.whiteSpace = 'normal'; o2.padding = '6px 16px'; o2.maxWidth = `calc(${per + 1}em + 32px)`; }
+  else if (nlen > 5) { o2.fontSize = `clamp(20px,${Math.floor(70 / nlen)}vw,64px)`; o2.letterSpacing = '.04em'; o2.whiteSpace = 'nowrap'; o2.padding = '4px 16px'; }
+  else { o2.fontSize = o2.letterSpacing = o2.whiteSpace = o2.padding = ''; }
+  $('#stageSec').textContent = st.sec;
+  $('#hudOdai').innerHTML = `${st.name}　${st.custom ? '想留下的话' : '犯人'}<b></b>`;
+  $('#hudOdai b').textContent = odai;
+  // long custom words: smaller HUD text and no label, so it stays on one line during play
+  if ([...odai].length > 10) { $('#hudOdai').textContent = ''; const hb = document.createElement('b'); hb.textContent = odai; hb.style.cssText = 'font-size:13px;margin:0;letter-spacing:0'; $('#hudOdai').appendChild(hb); }
+  $('#slow').classList.remove('on');
+  ready.style.display = 'flex';
+}
+// the last round's photo and cards are not needed once a new round starts: free them BEFORE the floor
+// canvases are sized, so they never push a memory-tight browser (iPad Safari) over its canvas limit
+function freeResultCanvases() {
+  for (const old of [evCanvas, cardCanvas, quizCanvas]) if (old) { old.width = 0; old.height = 0; }
+  evCanvas = cardCanvas = quizCanvas = null;
+  shareModes = null; shareCtx = null;
+}
+function enterGame() {
+  freeResultCanvases();
+  initAudio();
+  const o = pick(lvl().odai);
+  [odai, odaiStrokes] = typeof o === 'string' ? [o, strokesOf(o)] : o;
+  resetGame();
+  show('game');
+  state = 'ready';
+  hurt.style.transition = 'none'; hurt.style.opacity = '.85'; void hurt.offsetWidth;
+  hurt.style.transition = 'opacity .8s ease-out'; hurt.style.opacity = '0';
+  setTimeout(() => { hurt.style.transition = 'none'; hurt.style.opacity = '0'; }, 900);
+  sfxStab(); vib([60, 40, 120]);
+}
+function startPlay(now) {
+  state = 'play'; t0 = now; ready.style.display = 'none';
+  track('game_start', { stage: customStage ? 'custom' : stageIdx + 1 });
+  setMsg(customStage ? '必须……留下最后的话……' : '必须……留下凶手的名字……');
+}
+function die() {
+  state = 'dying';
+  result = null;
+  if (cur) endStroke();
+  down = false;
+  tinnitus(false);
+  msg.style.opacity = 0;
+  $('#slow').classList.remove('on');
+  black.classList.add('on');
+  const beat = (txt, vol) => {
+    heartbeat(vol); vib([80, 160, 60]);
+    dokun.textContent = txt; dokun.classList.add('beat');
+    setTimeout(() => dokun.classList.remove('beat'), 380);
+  };
+  setTimeout(() => beat('咚……', 1.0), 250);
+  setTimeout(() => beat('咚……', 0.75), 1650);
+  setTimeout(() => beat('……咚', 0.35), 3250);
+  setTimeout(() => { dokun.style.transition = 'opacity 1.2s'; dokun.textContent = '（断气了）'; dokun.style.opacity = .5; }, 4300);
+  setTimeout(() => { buildResult(); }, 4400);
+  setTimeout(() => sfxFlashCharge(), 5600);
+  setTimeout(() => {
+    dokun.style.opacity = ''; dokun.style.transition = '';
+    sfxShutter(); vib(40);
+    flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+    revealResult();
+  }, 6200);
+}
+
+/* ---------- analysis ---------- */
+// case verdict by score: [min, headline, sub, comments, solved?]
+const VERDICTS = [
+  [0, '无线索', '案件成了谜', false, [
+    '警方放弃了解读。', '鉴识科把它当成了「地板上的污渍」处理掉。', '搜查会议上为「这到底是什么」吵了 30 分钟。', '凶手今天也睡得很香。']],
+  [25, '搜查困难', '连嫌疑人都圈不出来', false, [
+    '刑警盯着血字瞪了三天三夜。', '被记录为「某种……像名字的东西」。', '所有嫌疑人都坚称「不是我」。', '另一起案件的凶手被误抓了。']],
+  [45, '有力线索', '嫌疑人缩到数人', false, [
+    '有几个字被认了出来，嫌疑人缩到 3 人。', '警部嘟囔着「……倒也不是读不出来」。', '搜查本部照进了一线希望。', '凶手开始有点坐立不安了。']],
+  [65, '锁定嫌疑人', '已要求协助调查', true, [
+    '凶手看到名字的瞬间脸色变了。', '刑警仰头望天：「干得好……」', '搜查员正赶往嫌疑人的家。', '凶手的不在场证明开始崩塌。']],
+  [85, '凶手落网在即', '已申请逮捕令', true, [
+    '逮捕令当天就签发了。', '凶手看到血字，当场就招了。', '即便死后，也依然把凶手逼到了绝路。', '刑警们向你的遗志敬礼。']],
+];
+const verdictOf = (s, list = VERDICTS) => { let v = list[0]; for (const x of list) if (s >= x[0]) v = x; return v; };
+// custom case: no decoding, only how well the words kept their shape on the floor (再現度)
+const CUSTOM_VERDICTS = [
+  [0, '只剩血迹', '最后的遗言消失在了黑暗里', false, [
+    '地板上留下了一幅神秘的图案。', '鉴识科歪着头：「这是什么仪式？」', '一切都托付给了观看者的想象力。', '考察小组已经讨论了三天三夜。']],
+  [25, '模糊的痕迹', '好像能读，又读不出来', false, [
+    '坊间都在传「大概是那句话……？」', '读不出来。但那份心意有多重，传达到了。', '因为理解不同，引发了一场争论。', '留下来的人们正拼命想要解读。']],
+  [45, '勉强能读', '心意大概传到了一半', false, [
+    '眯起眼睛，其实能读出来。', '如果还剩下一丁点力气……', '被观看者的泪水晕开了一点。', '最后的力量，确实在那里。']],
+  [65, '确实能读', '最后的遗言传达到了', true, [
+    '这是一手看不出濒死的笔迹。', '留下的那句话，续写着这个故事。', '在场的所有人都屏住了呼吸。', '连刺下手的那个，也忍不住念了出来。']],
+  [85, '完美留下', '最后的遗言清晰地刻下了', true, [
+    '临死之际，诞生了最高杰作。', '这血字必将被传颂。', '书法家来挖人了。（晚了）', '这是能被官方收录的水准。']],
+];
+const GUESS_LO = ['「咖喱乌冬」', '「明天是垃圾焚烧日」', '某种古代文字', '「大概是左边」', '地图（宝物的所在地？）', '「川」或者猫的背影', '福笑脸（失败）'];
+/* =====================================================================
+   判定（AI鑑識）
+   1. 書いた順番で画を「文字」に分ける。書き順＝読み順なので、横書き・縦書き・
+      2文字ずつ（横／縦）など、どんな並べ方でも同じ方法で分けられる。
+   2. 文字ごとに「狙った形（画面上）」と「床に残った形」を比べる。
+      回転・拡大縮小・位置ずれは文字が丸ごと動くだけで読めるので許し、
+      文字の中で画どうしがずれた分（＝崩れ）だけを数える。
+   3. 床の上で文字どうしが重なっていないか、順番が入れ替わっていないか、
+      間隔が崩れていないかを見る。
+   4. お題の名前の本来の画数と比べて、書き足りない／なぐり書きを見分ける。
+===================================================================== */
+const box0 = () => ({ x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+const boxAdd = (b, x, y) => { if (x < b.x0) b.x0 = x; if (y < b.y0) b.y0 = y; if (x > b.x1) b.x1 = x; if (y > b.y1) b.y1 = y; return b; };
+const boxUnion = (a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) });
+const boxCenter = b => ({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 });
+const boxSize = b => Math.max(b.x1 - b.x0, b.y1 - b.y0);
+// overlap of two boxes relative to the smaller one; boxes are shrunk first so tightly-spaced
+// (but separate) characters don't count as colliding
+function boxOverlap(a, b, shrink) {
+  const sh = (q) => { const c = boxCenter(q), w = (q.x1 - q.x0) * (1 - shrink) / 2 + brush * 0.5, h = (q.y1 - q.y0) * (1 - shrink) / 2 + brush * 0.5;
+    return { x0: c.x - w, y0: c.y - h, x1: c.x + w, y1: c.y + h }; };
+  const A = sh(a), B = sh(b);
+  const iw = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0), ih = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0);
+  if (iw <= 0 || ih <= 0) return 0;
+  const area = q => (q.x1 - q.x0) * (q.y1 - q.y0);
+  return clamp(iw * ih / Math.max(1, Math.min(area(A), area(B))), 0, 1);
+}
+// best similarity fit (shift + rotate + uniform scale) of P onto Q; returns what is left over
+function procrustes(P, Q) {
+  const n = P.length;
+  if (n < 2) return { res: 0, size: 0 };
+  let px = 0, py = 0, qx = 0, qy = 0;
+  for (let i = 0; i < n; i++) { px += P[i].x; py += P[i].y; qx += Q[i].x; qy += Q[i].y; }
+  px /= n; py /= n; qx /= n; qy /= n;
+  let a = 0, b = 0, pp = 0, qq = 0;
+  for (let i = 0; i < n; i++) {
+    const ux = P[i].x - px, uy = P[i].y - py, vx = Q[i].x - qx, vy = Q[i].y - qy;
+    a += ux * vx + uy * vy; b += ux * vy - uy * vx; pp += ux * ux + uy * uy; qq += vx * vx + vy * vy;
+  }
+  if (pp < 1e-6) return { res: 0, size: Math.sqrt(qq / n) };
+  const s = Math.hypot(a, b) / pp, th = Math.atan2(b, a), c = Math.cos(th) * s, sn = Math.sin(th) * s;
+  let r = 0;
+  for (let i = 0; i < n; i++) {
+    const ux = P[i].x - px, uy = P[i].y - py;
+    r += (Q[i].x - qx - (c * ux - sn * uy)) ** 2 + (Q[i].y - qy - (sn * ux + c * uy)) ** 2;
+  }
+  return { res: Math.sqrt(r / n), size: Math.sqrt(qq / n) };
+}
+// split strokes (kept in writing order) into n consecutive runs whose screen footprints are smallest.
+// A run is measured as the square on its longest side, so one thin stroke is as "big" as a whole
+// character: splitting a character into strokes never pays, merging two characters always costs extra
+function splitIntoChars(items, n) {
+  const m = items.length;
+  if (m <= n) return items.map(it => [it]);
+  const pad = brush * 2, INF = 1e18;
+  const cost = [];
+  for (let a = 0; a < m; a++) {
+    cost[a] = new Float64Array(m);
+    let b0 = null;
+    for (let b = a; b < m; b++) {
+      b0 = b0 ? boxUnion(b0, items[b].s) : { ...items[a].s };
+      cost[a][b] = (Math.max(b0.x1 - b0.x0, b0.y1 - b0.y0) + pad) ** 2;
+    }
+  }
+  const dp = [], cut = [];
+  for (let k = 0; k <= n; k++) { dp.push(new Float64Array(m + 1).fill(INF)); cut.push(new Int32Array(m + 1)); }
+  dp[0][0] = 0;
+  for (let k = 1; k <= n; k++)
+    for (let j = k; j <= m; j++)
+      for (let i = k - 1; i < j; i++) {
+        const v = dp[k - 1][i] + cost[i][j - 1];
+        if (v < dp[k][j]) { dp[k][j] = v; cut[k][j] = i; }
+      }
+  const groups = [];
+  for (let k = n, j = m; k >= 1; k--) { const i = cut[k][j]; groups.unshift(items.slice(i, j)); j = i; }
+  return groups;
+}
+/* ---------- character recognition (is it really the お題 character?) ----------
+   Directional features: the character is laid on a grid and, for every spot, we note which way the
+   lines run (horizontal / vertical / two diagonals). Thin handwriting and thick print give the same
+   picture, so a written character can be compared with font-rendered candidates. The お題 character
+   counts as recognised when it ranks near the top among all candidates of its script. */
+const KATAKANA = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ';
+const HIRAGANA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ';
+const scriptOf = ch => /[ァ-ヶ]/.test(ch) ? 'kata' : /[ぁ-ゖ]/.test(ch) ? 'hira' : 'kanji';
+const candidatesOf = ch => { const s = scriptOf(ch); return [...(s === 'kata' ? KATAKANA : s === 'hira' ? HIRAGANA : Object.keys(KANJI_STROKES).join(''))]; };
+const RECOG_FONT = '"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif';
+const FN = 32;   // feature grid
+function addDir(planes, x, y, ang, w) {
+  const xi = Math.round(x), yi = Math.round(y);
+  if (xi < 0 || yi < 0 || xi >= FN || yi >= FN) return;
+  const b = ang / (Math.PI / 4), i0 = Math.floor(b) % 4, f = b - Math.floor(b);
+  planes[i0][yi * FN + xi] += w * (1 - f); planes[(i0 + 1) % 4][yi * FN + xi] += w * f;
+}
+function featureOf(planes) {   // blur, pool to 8x8 per direction, unit length
+  const out = new Float32Array(256);
+  planes.forEach((p, d) => {
+    let a = p;
+    for (let pass = 0; pass < 2; pass++) {
+      const b = new Float32Array(FN * FN);
+      for (let y = 0; y < FN; y++) for (let x = 0; x < FN; x++) {
+        let s = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const yy = y + dy, xx = x + dx;
+          if (yy >= 0 && xx >= 0 && yy < FN && xx < FN) s += a[yy * FN + xx];
+        }
+        b[y * FN + x] = s / 9;
+      }
+      a = b;
+    }
+    for (let y = 0; y < FN; y++) for (let x = 0; x < FN; x++) out[d * 64 + (y >> 2) * 8 + (x >> 2)] += a[y * FN + x];
+  });
+  let s = 0; for (const v of out) s += v * v; s = Math.sqrt(s) || 1;
+  for (let i = 0; i < out.length; i++) out[i] /= s;
+  return out;
+}
+const newPlanes = () => [0, 1, 2, 3].map(() => new Float32Array(FN * FN));
+// fit a box into the grid, keeping its shape, with a small margin
+const fitter = (x0, y0, w, h) => { const sz = Math.max(w, h, 1e-6), k = (FN - 6) / sz; return [k, (FN - w * k) / 2, (FN - h * k) / 2]; };
+function writtenFeature(strokeList) {   // strokeList: [[{x,y},...], ...] as the player meant them
+  const b = box0();
+  for (const s of strokeList) for (const p of s) boxAdd(b, p.x, p.y);
+  if (!isFinite(b.x0)) return null;
+  const [k, ox, oy] = fitter(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+  const P = newPlanes();
+  for (const s of strokeList) {
+    if (s.length === 1) { for (let d = 0; d < 4; d++) addDir(P, ox + (s[0].x - b.x0) * k, oy + (s[0].y - b.y0) * k, d * Math.PI / 4, 0.3); continue; }
+    // short strokes (dots of シ・ウ, dakuten) are blobs in print but tiny lines by hand: give them more weight
+    let sl = 0;
+    for (let i = 1; i < s.length; i++) sl += Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y) * k;
+    const wt = 0.5 * clamp(11 / Math.max(sl, 0.1), 1, 4);
+    for (let i = 1; i < s.length; i++) {
+      const ax = ox + (s[i - 1].x - b.x0) * k, ay = oy + (s[i - 1].y - b.y0) * k;
+      const bx = ox + (s[i].x - b.x0) * k, by = oy + (s[i].y - b.y0) * k;
+      const len = Math.hypot(bx - ax, by - ay);
+      if (len < 1e-6) continue;
+      const ang = (Math.atan2(by - ay, bx - ax) + Math.PI) % Math.PI;
+      const n = Math.ceil(len * 2);
+      for (let t = 0; t <= n; t++) addDir(P, ax + (bx - ax) * t / n, ay + (by - ay) * t / n, ang, wt);
+    }
+  }
+  return featureOf(P);
+}
+// two reference styles: a plain gothic and a brush hand (closer to how people actually write)
+const RECOG_STYLES = [
+  { font: s => `500 ${s}px ${RECOG_FONT}`, check: '500 40px "Noto Sans SC"' },
+  { font: s => `400 ${s}px "Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif`, check: '400 40px "Noto Serif SC"' },
+];
+const tplCache = new Map();
+let tplCtx = null;
+function templateFeature(ch) {   // one feature per reference style
+  return RECOG_STYLES.map((st, i) => {
+    const key = ch + '|' + i;
+    if (tplCache.has(key)) return tplCache.get(key);
+    const f = templateFeatureOne(ch, st.font);
+    // keep it only once the real web font is in; a fallback-font rendering is redone next time
+    let ready = false; try { ready = document.fonts.check(st.check, ch); } catch (e) {}
+    if (ready) tplCache.set(key, f);
+    return f;
+  }).filter(Boolean);
+}
+function templateFeatureOne(ch, fontOf) {
+  const S = 64;
+  if (!tplCtx) { const c = document.createElement('canvas'); c.width = c.height = S; tplCtx = c.getContext('2d', { willReadFrequently: true }); }
+  const g = tplCtx;
+  g.clearRect(0, 0, S, S); g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = fontOf(S * 0.82); g.fillText(ch, S / 2, S / 2);
+  const d = g.getImageData(0, 0, S, S).data, A = new Float32Array(S * S);
+  const b = box0();
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const v = d[(y * S + x) * 4 + 3] / 255; A[y * S + x] = v; if (v > 0.3) boxAdd(b, x, y); }
+  let f = null;
+  if (isFinite(b.x0)) {
+    const [k, ox, oy] = fitter(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+    const P = newPlanes();
+    for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+      const gx = A[y * S + x + 1] - A[y * S + x - 1], gy = A[(y + 1) * S + x] - A[(y - 1) * S + x];
+      const mag = Math.hypot(gx, gy);
+      if (mag < 0.15) continue;
+      const ang = (Math.atan2(gy, gx) + Math.PI / 2 + Math.PI * 2) % Math.PI;   // a stroke runs across its edge gradient
+      addDir(P, ox + (x - b.x0) * k, oy + (y - b.y0) * k, ang, mag);
+    }
+    f = featureOf(P);
+  }
+  return f;
+}
+const dot256 = (a, b) => { let s = 0; for (let i = 0; i < 256; i++) s += a[i] * b[i]; return s; };
+const simTo = (f, ch) => { let m = -1; for (const t of templateFeature(ch)) m = Math.max(m, dot256(f, t)); return m; };
+// how well does the written character match `target`, compared with every other candidate?
+function recognize(strokeList, target) { return recognizeF(writtenFeature(strokeList), target); }
+function recognizeF(f, target) {
+  if (!f) return { pct: 0, rank: 999, best: '？', sim: 0, bestSim: 1 };
+  let st = -1, best = '？', bs = -2, below = 0, n = 0;
+  const sims = [];
+  for (const ch of candidatesOf(target)) {
+    const s = simTo(f, ch);
+    if (s < -0.5) continue;
+    sims.push(s);
+    if (ch === target) st = s;
+    if (s > bs) { bs = s; best = ch; }
+  }
+  if (st < -0.5) st = Math.max(0, simTo(f, target));
+  let above = 0;
+  for (const s of sims) { n++; if (s < st) below++; else if (s > st) above++; }
+  return { pct: n > 1 ? below / (n - 1) : 0, rank: above, best, sim: st, bestSim: bs };
+}
+/* Is the writing the お題 name at all?  Judged on the WHOLE name and leniently — similar kana
+   (ト/レ, ウ/フ, シ/ツ…) fool a character-by-character reader, so the お題 wins whenever it is
+   plausibly what was written. Only a clearly different name is "not the 题面" (→ 冤罪).
+   冤罪 is only for a COMPLETELY different name. The お題 is accepted if ANY of these holds:
+   - it matches better than every other suspect of this case
+   - on average its characters are close to the best-looking candidates
+   - at least half of its characters are very close
+   (tested: every correctly written name passes; ~83% of completely different names become 冤罪,
+    the rest happen to resemble the お題 more than any other suspect and are given the benefit of the doubt) */
+const NAME_RULE = { maxBetter: 0, maxGapMean: 0.12, charGap: 0.05 };
+// split the strokes (in writing order) into the characters of `name` so that it reads as `name` best.
+// Characters with widely separated strokes (い, 川, 小…) can fool a split by position alone.
+function splitAsName(strokesList, name) {
+  const m = strokesList.length, n = name.length;
+  if (m < n) return null;
+  const MAXW = 16;   // no name character here has more than 12 strokes (+ slack for extra dots)
+  const feat = new Map(), memo = new Map();
+  const sim = (a, b, k) => {   // strokes a..b as character k (features computed once per stroke run)
+    const key = a * 1000 + b * 10 + k;
+    if (!memo.has(key)) {
+      const fk = a * 1000 + b;
+      if (!feat.has(fk)) feat.set(fk, writtenFeature(strokesList.slice(a, b + 1)));
+      const f = feat.get(fk);
+      memo.set(key, f ? simTo(f, name[k]) : -1);
+    }
+    return memo.get(key);
+  };
+  const NEG = -1e9, dp = [], cut = [];
+  for (let k = 0; k <= n; k++) { dp.push(new Float64Array(m + 1).fill(NEG)); cut.push(new Int32Array(m + 1)); }
+  dp[0][0] = 0;
+  for (let k = 1; k <= n; k++)
+    for (let j = k; j <= m - (n - k); j++)
+      for (let i = Math.max(k - 1, j - MAXW); i < j; i++) {
+        if (dp[k - 1][i] <= NEG / 2) continue;
+        const v = dp[k - 1][i] + sim(i, j - 1, k - 1);
+        if (v > dp[k][j]) { dp[k][j] = v; cut[k][j] = i; }
+      }
+  const groups = [];
+  for (let k = n, j = m; k >= 1; k--) { const i = cut[k][j]; groups.unshift(strokesList.slice(i, j)); j = i; }
+  return groups;
+}
+function nameMatch(charStrokes, odaiName, suspects, allStrokes) {
+  const name = [...odaiName];
+  // two ways to cut the writing into characters: by position (the judge's own split) and "as the お題 would be
+  // written" — the お題 gets whichever reads better (being lenient on purpose)
+  const tries = [charStrokes];
+  const guided = allStrokes && allStrokes.length <= 60 ? splitAsName(allStrokes, name) : null;
+  if (guided) tries.push(guided);
+  let best = null;
+  for (const cs of tries) { const r = nameMatchOne(cs, name, odaiName, suspects); if (!best || r.sOdai > best.sOdai) best = r; }
+  return best;
+}
+function nameMatchOne(charStrokes, name, odaiName, suspects) {
+  const feats = charStrokes.slice(0, name.length).map(s => writtenFeature(s));
+  const idx = feats.map((f, i) => f ? i : -1).filter(i => i >= 0);   // characters actually written
+  if (!idx.length) return { isOdai: true, per: [], better: 0, gapMean: 0, closeChars: 0, written: 0, sOdai: 0 };
+  const per = name.map((ch, i) => feats[i] ? recognizeF(feats[i], ch) : null);
+  const sOdai = idx.reduce((a, i) => a + per[i].sim, 0) / idx.length;
+  let better = 0;
+  for (const nm of suspects) {
+    const cs = [...nm];
+    if (nm === odaiName || cs.length !== name.length) continue;
+    const s = idx.reduce((a, i) => a + simTo(feats[i], cs[i]), 0) / idx.length;
+    if (s > sOdai) better++;
+  }
+  const gaps = idx.map(i => per[i].bestSim - per[i].sim);
+  const gapMean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+  const closeChars = gaps.filter(g => g <= NAME_RULE.charGap).length;
+  const isOdai = better <= NAME_RULE.maxBetter || gapMean <= NAME_RULE.maxGapMean || closeChars * 2 >= idx.length;
+  return { isOdai, per, better, gapMean, closeChars, written: idx.length, sOdai };
+}
+const suspectsOf = st => st.odai.map(o => typeof o === 'string' ? o : o[0]);
+if (/[?&]debug/.test(location.search)) { window.__recognize = recognize; window.__nameMatch = nameMatch; window.__suspects = i => suspectsOf(STAGES[i]); }
+
+// how the characters were laid out (on screen, as the player meant them)
+function detectLayout(cs, size) {
+  const n = cs.length;
+  if (n < 2) return '无法判定';
+  const near = (a, b, k) => Math.abs(a - b) < size * k;
+  const xs = cs.map(c => c.x), ys = cs.map(c => c.y);
+  const rx = Math.max(...xs) - Math.min(...xs), ry = Math.max(...ys) - Math.min(...ys);
+  if (Math.max(rx, ry) < size * 0.8) return '叠写（写在一处）';
+  if (n === 4) {
+    if (near(cs[0].y, cs[1].y, 0.5) && near(cs[2].y, cs[3].y, 0.5) && !near(cs[0].y, cs[2].y, 0.6)) return '每两字一组·横写';
+    if (near(cs[0].x, cs[1].x, 0.5) && near(cs[2].x, cs[3].x, 0.5) && !near(cs[0].x, cs[2].x, 0.6)) return '每两字一组·竖写';
+  }
+  if (rx > ry * 1.6) return '横写';
+  if (ry > rx * 1.6) return '竖写';
+  return '歪斜·散乱';
+}
+
+function analyze() {
+  const name = [...odai], n = name.length;
+  // 1) stroke summaries; tiny taps/dots are set aside so they can't pose as a character
+  const items = [], minors = [];
+  let total = 0;
+  strokes.forEach((s, i) => {
+    if (!s.length) return;
+    const f = box0(), sc = box0();
+    let len = 0;
+    for (let k = 0; k < s.length; k++) {
+      boxAdd(f, s[k].x, s[k].y); boxAdd(sc, s[k].sx, s[k].sy);
+      if (k) len += Math.hypot(s[k].x - s[k - 1].x, s[k].y - s[k - 1].y);
+    }
+    total += len;
+    const it = { i, pts: s, len, f, s: sc };
+    (len < brush * 0.8 ? minors : items).push(it);
+  });
+  const count = items.length + minors.length;
+
+  // 2) characters, in writing order
+  const groups = items.length ? splitIntoChars(items, n) : [];
+  const gBox = g => g.reduce((b, it) => boxUnion(b, it.s), box0());
+  // dots join the nearest character (dakuten etc.); dots far from everything are just stray blood
+  let stray = 0;
+  for (const d of minors) {
+    let best = -1, bd = Infinity;
+    groups.forEach((g, gi) => {
+      const b = gBox(g), c = boxCenter(d.s);
+      const dx = Math.max(b.x0 - c.x, 0, c.x - b.x1), dy = Math.max(b.y0 - c.y, 0, c.y - b.y1), dist = Math.hypot(dx, dy);
+      if (dist < bd) { bd = dist; best = gi; }
+    });
+    if (best >= 0 && bd < Math.max(boxSize(gBox(groups[best])) * 0.6, brush * 4)) groups[best].push(d); else stray++;
+  }
+  const chars = groups.map(g => {
+    const pts = [];
+    for (const it of g) for (const q of it.pts) pts.push(q);
+    const step = Math.max(1, Math.floor(pts.length / 400));
+    const P = [], Q = [], sb = box0(), fb = box0();
+    for (let k = 0; k < pts.length; k++) {
+      boxAdd(sb, pts[k].sx, pts[k].sy); boxAdd(fb, pts[k].x, pts[k].y);
+      if (k % step === 0) { P.push({ x: pts[k].sx, y: pts[k].sy }); Q.push({ x: pts[k].x, y: pts[k].y }); }
+    }
+    // shape kept inside the character: leftover after the best rotate/scale/shift fit
+    const pr = procrustes(P, Q);
+    const size = boxSize(sb);
+    // leftover displacement relative to half the character's size: up to ~8% is invisible,
+    // a stroke knocked ~1/3 of the way across the character still reads at about half
+    const rel = pr.res / Math.max(size / 2, brush * 2);
+    let shape = pts.length < 3 ? 1 : clamp(1 - (rel - 0.08) / 0.5, 0, 1);
+    // scribble check: real strokes are about as long as the character is big (even curly kana stay
+    // under ~2x); zig-zag scribbling makes strokes several times longer than the character
+    const avgLen = g.reduce((a, it) => a + it.len, 0) / g.length;
+    const scribble = clamp(1 - (avgLen / Math.max(size, brush * 3) - 2.0) / 0.8, 0, 1);
+    shape *= scribble;
+    return { sb, fb, sc: boxCenter(sb), fc: boxCenter(fb), size, shape, scribble };
+  });
+  const sizes = chars.map(c => c.size).sort((a, b) => a - b);
+  const medSize = sizes.length ? sizes[sizes.length >> 1] : 0;
+
+  // 3) characters against each other, on the floor
+  const coll = chars.map(() => 0);
+  for (let a = 0; a < chars.length; a++)
+    for (let b = a + 1; b < chars.length; b++) {
+      const o = boxOverlap(chars[a].fb, chars[b].fb, 0.15);
+      coll[a] = Math.max(coll[a], o); coll[b] = Math.max(coll[b], o);
+    }
+  let orderBad = 0;
+  for (let a = 0; a + 1 < chars.length; a++) {
+    const vs = { x: chars[a + 1].sc.x - chars[a].sc.x, y: chars[a + 1].sc.y - chars[a].sc.y };
+    const vf = { x: chars[a + 1].fc.x - chars[a].fc.x, y: chars[a + 1].fc.y - chars[a].fc.y };
+    const cos = (vs.x * vf.x + vs.y * vf.y) / Math.max(1e-6, Math.hypot(vs.x, vs.y) * Math.hypot(vf.x, vf.y));
+    if (cos < 0.5) orderBad++;   // the next character ended up on the wrong side: reading order breaks
+  }
+  const orderS = chars.length > 1 ? 1 - orderBad / (chars.length - 1) : 1;
+  let spaceS = 1;
+  if (chars.length >= 3) {
+    const pr = procrustes(chars.map(c => c.sc), chars.map(c => c.fc));
+    spaceS = clamp(1 - (pr.res / Math.max(pr.size, medSize * 0.5, 1)) / 0.35, 0, 1);
+  }
+  const meanColl = coll.length ? coll.reduce((a, b) => a + b, 0) / coll.length : 0;
+  const layoutS = chars.length ? clamp(0.5 * (1 - 1.2 * meanColl) + 0.25 * orderS + 0.25 * spaceS, 0, 1) : 0;
+
+  // 4) completeness: right number of strokes for this name, enough ink, every character present
+  const ratio = count / odaiStrokes;
+  const strokeS = ratio < 1 ? clamp((ratio - 0.25) / 0.55, 0, 1) : clamp(1 - (ratio - 1.7) / 1.3, 0, 1);
+  const lenS = clamp(total / (base * lvl().len), 0, 1);
+  const present = chars.map(c => c.size >= medSize * 0.35);
+  const charsS = present.filter(Boolean).length / n;
+  const complete = 0.45 * strokeS + 0.25 * lenS + 0.3 * charsS;
+  if (lvl().custom) return analyzeCustom({ name, n, chars, coll, present, charsS, layoutS, total, stray, count, medSize });
+
+  // how legible each character is on the floor (missing ones read as 0)...
+  const legib = name.map((ch, i) => {
+    const c = chars[i];
+    if (!c) return 0;
+    return clamp(c.shape * (1 - 0.8 * coll[i]) * (present[i] ? 1 : 0.4) * (0.6 + 0.4 * strokeS), 0, 1);
+  });
+  // 1) Is it the お題 name at all? (whole-name check, lenient: any reasonable resemblance passes)
+  const toScreen = it => it.pts.map(q => ({ x: q.sx, y: q.sy }));
+  const nm = nameMatch(groups.map(g => g.map(toScreen)), odai, suspectsOf(lvl()),
+    [...items, ...minors].sort((a, b) => a.i - b.i).map(toScreen));
+  const writtenN = chars.length;
+  const legibMean = writtenN ? legib.slice(0, writtenN).reduce((a, b) => a + b, 0) / writtenN : 0;
+  // 2) clearly somebody else's name → 冤罪 (if it is legible) / otherwise no clue at all
+  const framed = count > 0 && !nm.isOdai && legibMean >= 0.35;
+  // 3) the お題 name → the 解読率 is how legible it stayed on the floor
+  const read = nm.isOdai ? legib : legib.map(() => 0);
+  const meanRead = read.reduce((a, b) => a + b, 0) / n;
+  if (/[?&]debug/.test(location.search)) window.__judge = { groups: groups.map(g => g.map(it => it.i)), chars: chars.map(c => ({ shape: +c.shape.toFixed(2), scribble: +c.scribble.toFixed(2), size: Math.round(c.size), sc: [Math.round(c.sc.x), Math.round(c.sc.y)] })), name: { isOdai: nm.isOdai, better: nm.better, gapMean: +nm.gapMean.toFixed(3), closeChars: nm.closeChars, best: nm.per.map(p => p ? p.best : '-').join('') }, medSize, coll, present, legib, read, framed, strokeS, lenS, charsS, layoutS, orderS, spaceS, stray };
+  const quality = 0.6 * meanRead + 0.4 * layoutS;
+  let score = Math.round(100 * quality * (0.25 + 0.75 * complete) - Math.min(10, stray * 2));
+  if (total < base * 0.15) score = Math.min(score, 3);
+  if (framed) score = Math.min(score, 9);   // somebody else's name: neatly laid out, but it decodes nothing
+  else if (!nm.isOdai) score = Math.min(score, 24);   // not the name and hardly legible: no clue
+  if (!count) score = 0;
+  score = clamp(score, 0, 100);
+  if (/[?&]debug=nan/.test(location.search)) score = NaN; // test switch for the 解読不能 screen
+  // safety net: if the measurement ever breaks (score is not a number), the case is "无法解读"
+  const unreadable = !Number.isFinite(score);
+  if (unreadable) score = 0;
+  const fin = v => Number.isFinite(v) ? v : 0;
+
+  // AI decoding: a legible character is read as the お題 character if it matches, otherwise as what it looks like
+  const decoded = name.map((ch, i) => {
+    if (!chars[i]) return '？';
+    const seen = legib[i] >= 0.6 || (legib[i] >= 0.4 && rnd() < (legib[i] - 0.4) * 5);
+    return !seen ? '？' : nm.isOdai ? ch : (nm.per[i] ? nm.per[i].best : '？');
+  }).join('');
+  const framedName = decoded.replace(/？/g, '') ? decoded : '身份不明的人';
+
+  const [, verdict0, vSub0, solved0, comments] = verdictOf(score);
+  const verdict = unreadable ? '无法解读' : framed ? '冤案' : verdict0;
+  const vSub = unreadable ? '鉴识机器无法判定'
+    : framed ? '无关的人被捕，真凶人逃走了' : vSub0;
+  const solved = unreadable || framed ? false : solved0;
+  const comment = !count ? '什么都没写就断气了。凶手松了一口气。'
+    : unreadable ? pick(['鉴识机器冒了烟，停了。', '解析装置显示着「无法理解」，然后卡死了。', 'AI 鉴识第一次沉默了。'])
+    : framed ? pick([`被冤屈的「${framedName}」先生被捕了。真凶人大笑不止。`,
+      `「${framedName}」先生的家人含着泪召开了抗议集会。`,
+      `在审讯室里，「${framedName}」先生在审讯室里哭着。真凶人逃到了国外。`])
+    : pick(comments);
+  const conf = clamp(Math.round(score * rnd(0.85, 1.05)), 1, 99);
+  const guess = !count ? '（什么都没写）'
+    : unreadable ? '无法解读（机器没能判定）'
+    : !decoded.replace(/？/g, '') ? `${pick(GUESS_LO)}推测为（置信度 ${conf}%）`
+    : decoded === odai ? `「${odai}」判读为（置信度 ${conf}%）`
+    : decoded.includes('？') ? `「${decoded}」到此为止可判读（置信度 ${conf}%）`
+    : `「${decoded}」判读为（置信度 ${conf}%）`;
+  return {
+    score, unreadable, framed, comment, guess, count, total, verdict, vSub, solved,
+    shape: Math.round(100 * fin(chars.length ? chars.reduce((a, c) => a + c.shape, 0) / chars.length : 0)),
+    layout: Math.round(fin(layoutS) * 100),
+    dir: detectLayout(chars.map(c => c.sc), medSize),
+    chars: name.map((ch, i) => ({ ch, r: Math.round(fin(read[i]) * 100) })),
+    expected: odaiStrokes,
+    cm: (total / 37.8).toFixed(1), driftCm: (view.maxD / 37.8).toFixed(1),
+    no: String(Math.floor(rnd(1000, 9999))), odai,
+    stageIdx, stageName: lvl().name, stageType: lvl().type, sec: lvl().sec,
+    date: new Date(),
+  };
+}
+
+// custom case: any words in any script, so nothing is decoded. The 再現度 is only how well each character kept
+// its shape on the floor, how the characters sit together, and whether everything got written.
+function analyzeCustom({ name, n, chars, coll, present, charsS, layoutS, total, stray, count, medSize }) {
+  const fin = v => Number.isFinite(v) ? v : 0;
+  const lenC = clamp(total / (base * lvl().len), 0, 1);
+  const leg = name.map((ch, i) => { const c = chars[i]; return c ? clamp(c.shape * (1 - 0.8 * coll[i]) * (present[i] ? 1 : 0.4), 0, 1) : 0; });
+  const meanLeg = leg.reduce((a, b) => a + b, 0) / n;
+  const comp = 0.6 * charsS + 0.4 * lenC;
+  let score = Math.round(100 * (0.6 * meanLeg + 0.4 * layoutS) * (0.25 + 0.75 * comp) - Math.min(10, stray * 2));
+  if (total < base * 0.15) score = Math.min(score, 3);
+  if (!count) score = 0;
+  const unreadable = !Number.isFinite(score);
+  score = unreadable ? 0 : clamp(score, 0, 100);
+  const [, verdict0, vSub0, solved0, comments] = verdictOf(score, CUSTOM_VERDICTS);
+  const st = lvl();
+  return {
+    custom: true, score, unreadable, framed: false, solved: !unreadable && solved0,
+    verdict: unreadable ? '无法鉴定' : verdict0, vSub: unreadable ? '鉴识机器无法判定' : vSub0,
+    comment: !count ? '什么都没留下就断气了。' : pick(comments),
+    guess: '自定义案件，不做 AI 鉴识解读',
+    count, total,
+    shape: Math.round(100 * fin(chars.length ? chars.reduce((a, c) => a + c.shape, 0) / chars.length : 0)),
+    layout: Math.round(fin(layoutS) * 100),
+    dir: detectLayout(chars.map(c => c.sc), medSize),
+    chars: name.map((ch, i) => ({ ch, r: Math.round(fin(leg[i]) * 100) })),
+    expected: 0,
+    cm: (total / 37.8).toFixed(1), driftCm: (view.maxD / 37.8).toFixed(1),
+    no: String(Math.floor(rnd(1000, 9999))), odai, victim: st.victim,
+    stageIdx: -1, stageName: st.name, stageType: st.type, sec: st.sec,
+    date: new Date(),
+  };
+}
+
+/* evidence crop: full picture of what you wrote */
+// fromStrokes: redraw the writing from the recorded strokes in a small photo (fallback when memory is tight)
+function makeEvidence(fromStrokes = false) {
+  const AR = 1080 / 680;
+  let x0, y0, x1, y1;
+  if (isFinite(bbox.x0)) {
+    const pad = base * 0.07;
+    x0 = bbox.x0 - pad; y0 = bbox.y0 - pad; x1 = bbox.x1 + pad; y1 = bbox.y1 + pad;
+  } else { x0 = W * 0.25; y0 = H * 0.25; x1 = W * 0.75; y1 = H * 0.75; }
+  let cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  let w = Math.max(x1 - x0, base * 0.45), h = Math.max(y1 - y0, base * 0.3);
+  // only ever GROW the short side to reach the photo's aspect: the writing itself is never cropped
+  if (w / h < AR) w = h * AR; else h = w / AR;
+  const FX0 = -M, FY0 = -M, FX1 = W + M, FY1 = H + M; // the whole floor, including what drifted off-screen
+  // slide the frame back onto the floor where it fits (it still contains the writing)
+  if (w <= FX1 - FX0) cx = clamp(cx, FX0 + w / 2, FX1 - w / 2);
+  if (h <= FY1 - FY0) cy = clamp(cy, FY0 + h / 2, FY1 - h / 2);
+  const ex0 = cx - w / 2, ey0 = cy - h / 2;
+  const scale = fromStrokes ? Math.min(1, 900 / w) : Math.min(Math.max(DPR, 1), 1400 / w);
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  const g = c.getContext('2d');
+  if (!g) throw new Error('no canvas memory for the photo');
+  // anything beyond the floor canvas (tall phone screens) becomes plain floor tone
+  g.fillStyle = '#cbbd9f'; g.fillRect(0, 0, c.width, c.height);
+  const ix0 = Math.max(ex0, FX0), iy0 = Math.max(ey0, FY0);
+  const ix1 = Math.min(ex0 + w, FX1), iy1 = Math.min(ey0 + h, FY1);
+  if (canvasBroken || fromStrokes) {
+    // the floor canvases could not draw on this device: rebuild the writing from the recorded strokes
+    const k = c.width / w;
+    g.save(); g.scale(k, k); g.translate(-ex0, -ey0);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = g.fillStyle = 'rgba(125,4,14,.92)'; g.lineWidth = brush * 1.1;
+    for (const s of strokes) {
+      if (!s.length) continue;
+      if (s.length === 1) { g.beginPath(); g.arc(s[0].x, s[0].y, brush * 0.6, 0, Math.PI * 2); g.fill(); continue; }
+      g.beginPath(); g.moveTo(s[0].x, s[0].y);
+      for (let i = 1; i < s.length; i++) g.lineTo(s[i].x, s[i].y);
+      g.stroke();
+    }
+    g.restore();
+  } else if (ix1 > ix0 && iy1 > iy0) {
+    const k = c.width / w;
+    const src = [(ix0 + M) * DPR, (iy0 + M) * DPR, (ix1 - ix0) * DPR, (iy1 - iy0) * DPR];
+    const dst = [(ix0 - ex0) * k, (iy0 - ey0) * k, (ix1 - ix0) * k, (iy1 - iy0) * k];
+    g.drawImage(bg, ...src, ...dst);
+    g.drawImage(ink, ...src, ...dst);
+  }
+  // forensic photo lighting
+  const lg = g.createRadialGradient(c.width * .45, c.height * .4, 0, c.width / 2, c.height / 2, Math.hypot(c.width, c.height) * .6);
+  lg.addColorStop(0, 'rgba(255,255,255,.12)'); lg.addColorStop(1, 'rgba(0,0,0,.18)');
+  g.fillStyle = lg; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
+function wrapText(g, text, maxW) {
+  const lines = []; let line = '';
+  for (const ch of text) {
+    if (g.measureText(line + ch).width > maxW && line) {
+      if ('。、」）'.includes(ch)) { line += ch; lines.push(line); line = ''; continue; }
+      lines.push(line); line = ch;
+    } else line += ch;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function drawMarker(g, x, y, s, label) {
+  g.save(); g.translate(x, y);
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(s * .55, s * 1.02, s * .7, s * .12, 0, 0, 7); g.fill();
+  g.fillStyle = '#f7c600'; g.beginPath(); g.moveTo(0, s); g.lineTo(s * .22, 0); g.lineTo(s * .9, 0); g.lineTo(s * 1.1, s); g.closePath(); g.fill();
+  g.fillStyle = '#d9a800'; g.beginPath(); g.moveTo(s * .9, 0); g.lineTo(s * 1.1, s); g.lineTo(s * 1.25, s * .92); g.lineTo(s * 1.0, 0); g.closePath(); g.fill();
+  g.fillStyle = '#111'; g.font = `900 ${s * .55}px "Zen Kaku Gothic New",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(label, s * .55, s * .55);
+  g.restore();
+}
+// quiz hint: first character shown, the rest hidden (タナカ → タ〇〇)
+const odaiHint = name => [...name].map((ch, i) => i ? '〇' : ch).join('');
+// mode 'answer': the お題 is printed (the fun is the gap) / 'quiz': only a hint (others try to decode it)
+function makeCard(ev, res, mode = 'answer') {
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 1200;
+  const g = c.getContext('2d');
+  const BR = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif', SA = '"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif';
+  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 1200, 1200);
+  g.strokeStyle = 'rgba(30,40,60,.06)'; g.lineWidth = 1;
+  for (let i = 0; i <= 1200; i += 40) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1200); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(1200, i); g.stroke(); }
+  // header
+  g.fillStyle = '#1b2130'; g.fillRect(0, 0, 1200, 124);
+  g.fillStyle = '#c3121d'; g.fillRect(0, 124, 1200, 6);
+  g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillStyle = '#fff'; g.font = `46px ${BR}`; g.fillText('临终留言鉴定书', 50, 64);
+  g.textAlign = 'right'; g.font = `700 22px ${SA}`;
+  g.fillStyle = '#ffd23a'; g.fillText(`${res.stageName}（${res.sec}秒）　证物 No.${res.no}`, 1150, 46);
+  g.fillStyle = '#9aa3b8'; g.font = `500 22px ${SA}`; g.fillText(res.victim ? `受害者：${res.victim}` : res.custom ? '鉴识科 第七股 ／ 自定义案件' : '鉴识科 第七股 ／ 机器判定', 1150, 86);
+  // photo
+  const px = 60, py = 170, pw = 1080, ph = 680;
+  g.save(); g.shadowColor = 'rgba(20,25,40,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+  g.fillStyle = '#fff'; g.fillRect(px - 14, py - 14, pw + 28, ph + 28); g.restore();
+  g.fillStyle = '#2a2622'; g.fillRect(px, py, pw, ph);
+  const s = Math.min(pw / ev.width, ph / ev.height), dw = ev.width * s, dh = ev.height * s;
+  g.drawImage(ev, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+  drawMarker(g, px + 22, py + ph - 92, 72, '1');
+  // tape
+  g.fillStyle = 'rgba(255,228,130,.8)';
+  g.save(); g.translate(px + 60, py - 6); g.rotate(-.12); g.fillRect(-60, -16, 120, 32); g.restore();
+  g.save(); g.translate(px + pw - 60, py - 6); g.rotate(.1); g.fillRect(-60, -16, 120, 32); g.restore();
+  // ruler
+  const ry = py + ph + 14 + 12;
+  g.fillStyle = '#fff'; g.fillRect(px, ry, 420, 30); g.strokeStyle = '#1b2130'; g.lineWidth = 2; g.strokeRect(px, ry, 420, 30);
+  for (let i = 0; i <= 20; i++) { g.fillStyle = '#1b2130'; g.fillRect(px + i * 21, ry, 2, i % 5 === 0 ? 18 : 10); }
+  // the お題 next to the ruler: the answer, or only a hint in quiz mode
+  {
+    const label = res.custom ? (mode === 'quiz' ? '留下的话（提示）' : '留下的话') : mode === 'quiz' ? '题面（提示）' : '题面';
+    const tail = res.custom ? '' : res.stageType;
+    const body = mode === 'quiz' ? `「${odaiHint(res.odai)}」${tail}` : `「${res.odai}」${tail}`;
+    const maxW = 1140 - (px + 440);
+    let fs = 30;
+    const fit = () => { g.font = `700 ${fs}px ${SA}`; return g.measureText(label + ' ' + body).width; };
+    while (fit() > maxW && fs > 16) fs--;
+    g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = '#c3121d'; g.fillText(label, px + 440, ry + 16);
+    const lw = g.measureText(label + ' ').width;
+    g.fillStyle = '#1b2130'; g.fillText(body, px + 440 + lw, ry + 16);
+  }
+  // score
+  const sy = 960;
+  g.fillStyle = '#556'; g.font = `700 28px ${SA}`; g.textAlign = 'left'; g.fillText(res.custom ? '还原度' : '解读率', 60, sy);
+  g.fillStyle = '#c3121d'; g.font = `900 150px ${SA}`; g.textBaseline = 'alphabetic';
+  if (res.unreadable) {
+    g.font = `900 76px ${SA}`; g.fillText('无法解读', 56, sy + 136);
+  } else {
+    const num = String(res.score); g.fillText(num, 52, sy + 160);
+    const nw = g.measureText(num).width;
+    g.font = `900 60px ${SA}`; g.fillText('%', 58 + nw, sy + 160);
+  }
+  g.fillStyle = '#e2dccf'; g.fillRect(60, sy + 182, 440, 16);
+  g.fillStyle = '#c3121d'; g.fillRect(60, sy + 182, 440 * res.score / 100, 16);
+  // stamp
+  g.save(); g.translate(470, sy + 70); g.rotate(-0.25); g.globalAlpha = .85;
+  g.strokeStyle = '#d0101c'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 62, 0, 7); g.stroke();
+  g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 54, 0, 7); g.stroke();
+  g.fillStyle = '#d0101c'; g.font = `30px ${BR}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(res.custom ? '已鉴定' : res.solved ? '逮捕' : res.framed ? '冤案' : '未解决', 0, 2);
+  g.restore();
+  // case verdict (no decoded name here: the card is for others to solve)
+  const cx = 580, cw = 560, vcol = res.solved ? '#c3121d' : '#4a5468';
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillStyle = vcol; g.fillRect(cx, sy - 16, 6, 190);
+  g.fillStyle = '#556'; g.font = `700 22px ${SA}`; g.fillText(res.custom ? '鉴定结果' : '搜查结果', cx + 24, sy);
+  g.fillStyle = vcol; g.font = `58px ${BR}`; g.fillText(res.verdict, cx + 24, sy + 54);
+  g.fillStyle = '#1b2130'; g.font = `26px ${BR}`;
+  wrapText(g, res.comment, cw - 30).slice(0, 2).forEach((l, i) => g.fillText(l, cx + 24, sy + 116 + i * 34));
+  // footer
+  g.fillStyle = '#1b2130'; g.fillRect(0, 1160, 1200, 40);
+  g.fillStyle = '#fff'; g.font = `700 20px ${SA}`; g.textAlign = 'center';
+  g.fillText(mode === 'quiz' ? (res.custom ? '#临终留言　─　请大家解读写了什么' : '#临终留言　─　请警察（大家）解读凶手的名字')
+    : '#临终留言　─　请和题面对照看看', 600, 1181);
+  return c;
+}
+
+
+const FONT_TEXT = '临终留言鉴定书证据品鉴识课第七科机器判定现场地板上留下的血字全貌笔力已鉴定鉴识评语AI解读请警察大家来解读' +
+  '#第一二三四起案件秒0123456789%（）／─No.解读率搜查结果逮捕未解决' +
+  VERDICTS.map(v => v[1]).join('') + '冤案无法解读无关系逮捕真犯人逃亡' +
+  CUSTOM_VERDICTS.map(v => v[1]).join('') + '还原度已鉴定结果留下的话受害者自定义写了什么';
+async function loadFonts(texts) {
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load('52px "Yuji Syuku"', texts),
+        document.fonts.load('900 150px "Zen Kaku Gothic New"', texts),
+        document.fonts.load('700 26px "Zen Kaku Gothic New"', texts),
+        document.fonts.load('500 20px "Zen Kaku Gothic New"', texts),
+      ]),
+      new Promise(r => setTimeout(r, 1500)),
+    ]);
+  } catch (e) {}
+}
+
+// the result screen must ALWAYS appear: if a browser runs out of canvas memory (iPad Safari) and the
+// photo or the cards cannot be made, the round still ends with its score instead of a black screen
+const tryOr = (f, fallback = null) => { try { return f(); } catch (e) { console.warn(e); return fallback; } };
+const isBlankUrl = u => !u || u.length < 100;   // a dead canvas exports "data:," instead of an image
+async function buildResult() {
+  freeResultCanvases();
+  // the recogniser draws every candidate character with the web fonts: make sure they are loaded first
+  await loadFonts(customStage ? odai : candidatesOf([...odai][0]).join('') + odai).catch(() => {});
+  const r = analyze();
+  // photo: normally cut from the floor; if that fails, redraw the strokes in a smaller photo; else none
+  let evUrl = '';
+  for (const fromStrokes of [false, true]) {
+    evCanvas = tryOr(() => makeEvidence(fromStrokes));
+    evUrl = evCanvas ? tryOr(() => evCanvas.toDataURL('image/jpeg', 0.9), '') : '';
+    if (!isBlankUrl(evUrl)) break;
+    if (evCanvas) { evCanvas.width = evCanvas.height = 0; evCanvas = null; }
+  }
+  $('#evImg').src = isBlankUrl(evUrl) ? '' : evUrl;
+  $('#evidence').style.display = isBlankUrl(evUrl) ? 'none' : '';
+  saveBest(r);
+  shareModes = null; shareCtx = null;
+  if (evCanvas) {
+    await loadFonts(FONT_TEXT + r.comment + r.guess + r.vSub + r.odai + r.stageType + (r.victim || '') + '题面提示〇见对比').catch(() => {});
+    // both cards are ready before the result shows, so switching modes and sharing work instantly
+    const card = (mode, name) => tryOr(() => {
+      const c = makeCard(evCanvas, r, mode), url = c.toDataURL('image/png');
+      if (isBlankUrl(url)) { c.width = c.height = 0; return null; }
+      return { c, url, ctx: makeShareCtx(c, stageShareText(r, mode), name) };
+    });
+    const a = card('answer', `dying-message-${r.no}.png`), q = a && card('quiz', `dying-message-quiz-${r.no}.png`);
+    cardCanvas = a ? a.c : null; quizCanvas = q ? q.c : null;
+    if (a && q) shareModes = { answer: a, quiz: q };
+  }
+  // no cards (out of memory): the share section is hidden, the score and buttons still work
+  $('#result .share').style.display = shareModes ? '' : 'none';
+  if (!shareModes) $('#cardImg').removeAttribute('src');
+  applyShareMode(shareMode);
+  result = r;
+}
+// answer / quiz switch on the result screen (the choice is kept for the next rounds)
+let shareMode = 'answer', shareModes = null, quizCanvas = null;
+function applyShareMode(mode) {
+  shareMode = mode;
+  document.querySelectorAll('.share-mode .sm').forEach(b => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+  });
+  const bx = $('#result .btnX');
+  if (bx) bx.innerHTML = '<span class="x">𝕏</span>' + (mode === 'quiz' ? (customStage ? '，让大家都来解读' : '，让警察（大家）来解读')
+    : customStage ? '，连话一起发布' : '，连题面一起发布');
+  if (!shareModes) return;
+  $('#cardImg').src = shareModes[mode].url;
+  shareCtx = shareModes[mode].ctx;
+  document.querySelectorAll('.note').forEach(n => n.textContent = '');
+}
+document.querySelectorAll('.share-mode .sm').forEach(b => b.addEventListener('click', () => applyShareMode(b.dataset.mode)));
+applyShareMode(shareMode);
+
+function countUp(numEl, meterEl, stampEl, commentEl, score, delay) {
+  commentEl.classList.remove('on'); stampEl.classList.remove('on');
+  numEl.textContent = '0'; meterEl.style.width = '0';
+  setTimeout(() => {
+    meterEl.style.width = score + '%';
+    const t0 = performance.now(), dur = 1300;
+    const step = now => {
+      const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      numEl.textContent = Math.round(score * e);
+      if (k < 1) requestAnimationFrame(step);
+      else {
+        stampEl.classList.add('on');
+        if (AC) { const t = AC.currentTime; noiseHit(t + .12, .12, 'lowpass', 500, .8); thump(t + .12, .5); }
+        setTimeout(() => commentEl.classList.add('on'), 300);
+      }
+    };
+    requestAnimationFrame(step);
+  }, delay);
+}
+
+// the headline at the top of the result: slammed on like a stamp just after the flash
+function showVerdict(box, textEl, subEl, text, sub, solved) {
+  textEl.textContent = text; subEl.textContent = sub;
+  box.classList.toggle('cold', !solved);
+  box.classList.remove('on');
+  setTimeout(() => {
+    void box.offsetWidth; box.classList.add('on');
+    if (AC) { const t = AC.currentTime; noiseHit(t + .05, .14, 'lowpass', 420, .9); thump(t + .05, solved ? .8 : .45); }
+    vib(solved ? [60, 40, 60] : 40);
+  }, 500);
+}
+
+function revealResult() {
+  if (!result) { setTimeout(revealResult, 200); return; }
+  state = 'result';
+  const r = result, d = r.date;
+  $('#rBadge').textContent = `鉴识科 第七股 ／ ${r.stageName}`;
+  $('#caseInfo').innerHTML = `事件番号 ${d.getFullYear()}-${r.no}<br>${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} 撮影`;
+  $('#evCap').textContent = `证物 No.${r.no}：现场地板上留下的血字（全貌）`;
+  $('#stShape').textContent = r.count ? r.shape + '%' : '-';
+  $('#stLayout').textContent = r.count ? r.layout + '%' : '-';
+  $('#stCount').textContent = r.custom ? `${r.count}画` : `${r.count}画（${r.expected}画）`;
+  $('#stCountL').textContent = r.custom ? '画数' : '笔画数（标准）';
+  $('#stOdaiL').textContent = r.custom ? '想留下的那句话' : '本人想写的名字（题面）';
+  $('#scoreLabel').textContent = r.custom ? '血字还原度（字形稳定度）' : '解读率（AI 鉴识）';
+  $('#verdict small').textContent = r.custom ? '鉴定结果' : '搜查结果';
+  $('#btnRetry').textContent = r.custom ? '再写一次（同样的话）' : '重做这起案件（换个人）';
+  $('#btnSelect').textContent = r.custom ? '回到自定义设置' : '重新选择案件';
+  $('#stDir').textContent = r.count ? r.dir : '-';
+  const cs = $('#stChars'); cs.innerHTML = '';
+  for (const c of r.chars) {
+    const s = document.createElement('span');
+    s.className = c.r >= 60 ? 'ok' : c.r < 40 ? 'bad' : '';
+    s.textContent = c.ch;
+    const sm = document.createElement('small'); sm.textContent = c.r + '%';
+    s.appendChild(sm); cs.appendChild(s);
+  }
+  $('#stGuess').textContent = r.guess;
+  $('#stOdai').textContent = r.custom ? `「${r.odai}」` : `「${r.odai}」（${r.stageType}）`;
+  $('#comment').textContent = r.comment;
+  $('#stamp').textContent = r.custom ? '已鉴定' : r.solved ? '逮捕' : r.framed ? '冤案' : '未解决';
+  showVerdict($('#verdict'), $('#vText'), $('#vSub'), r.verdict, r.vSub, r.solved);
+  track('stage_end', { stage: r.custom ? 'custom' : stageIdx + 1, score: r.score, verdict: r.verdict, solved: r.solved });
+  const nx = r.custom ? null : STAGES[stageIdx + 1];
+  $('#btnNext').style.display = nx ? '' : 'none';
+  if (nx) $('#btnNext').textContent = `下一关：${nx.name} ▶（${nx.type}・${nx.sec}秒）`;
+  document.querySelectorAll('.note').forEach(n => n.textContent = '');
+  show('result'); scr.result.scrollTop = 0;
+  const evEl = $('#evidence'); evEl.classList.remove('reveal'); void evEl.offsetWidth; evEl.classList.add('reveal');
+  $('.score small').style.display = r.unreadable ? 'none' : '';
+  countUp($('#scoreNum'), $('#meterFill'), $('#stamp'), $('#comment'), r.score, 900);
+  if (r.unreadable) setTimeout(() => { $('#scoreNum').textContent = '无法解读'; }, 2400);
+}
+
+/* ---------- share ---------- */
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.classList.add('on');
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 3800);
+}
+const withUrl = t => /^https?:/.test(location.protocol) ? t + '\n' + location.href.split(/[?#]/)[0] : t;
+function stageShareText(r, mode) {
+  const rate = r.unreadable ? '无法解读' : r.score + '%';
+  if (r.custom) {
+    const who = r.victim ? `${r.victim}留下的` : '濒死的我留下的';
+    const body = mode === 'quiz'
+      ? `自定义案件（${r.sec}秒），${who}血字。\n提示：「${odaiHint(r.odai)}」\n血字还原度 ${rate}\n大家来解读写了什么🩸\n#临终留言`
+      : `自定义案件（${r.sec}秒），${who}「${r.odai}」血字在这里。\n血字还原度 ${rate}【${r.verdict}】\n#临终留言`;
+    // the post carries the plain game URL (the settings link is long); the setup screen still copies the settings link
+    return withUrl(body);
+  }
+  if (mode === 'quiz') {
+    return withUrl(`${r.stageName}（${r.stageType}・${r.sec}秒），濒死的我留下的临终留言。\n提示：「${odaiHint(r.odai)}」\n搜查结果【${r.verdict}】解读率 ${rate}\n警察（大家），来解读凶手的名字吧🩸\n#临终留言`);
+  }
+  return withUrl(`濒死的我本想写成「${r.odai}」的血字在这里。\n${r.stageName}（${r.stageType}・${r.sec}秒）\n搜查结果【${r.verdict}】解读率 ${rate}\n#临终留言`);
+}
+function makeShareCtx(canvas, text, name) {
+  const ctx = { canvas, blob: null, text, name };
+  canvas.toBlob(b => { ctx.blob = b; }, 'image/png');
+  return ctx;
+}
+function downloadCard() {
+  const s = shareCtx, a = document.createElement('a');
+  a.download = s.name;
+  a.href = s.blob ? URL.createObjectURL(s.blob) : s.canvas.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+  if (s.blob) setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function shareX() {
+  const s = shareCtx;
+  if (!s) return;
+  track('share_x', { screen: state, mode: shareMode });
+  const isTouch = matchMedia('(pointer:coarse)').matches;
+  // Mobile: native share sheet with the image attached (pick X there)
+  if (isTouch && s.blob && navigator.canShare) {
+    const file = new File([s.blob], s.name, { type: 'image/png' });
+    if (navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: s.text }).catch(err => {
+        if (err && err.name !== 'AbortError') openIntent(s);
+      });
+      return;
+    }
+  }
+  openIntent(s);
+}
+// open a link in a NEW tab and never navigate this page, so the result screen stays as it is.
+// (window.open with the "noopener" feature always returns null, which used to be mistaken for a
+//  blocked pop-up and sent this page to X instead — wiping the result.)
+function openInNewTab(url) {
+  let w = null;
+  try { w = window.open(url, '_blank'); } catch (e) {}
+  if (!w) return false;
+  try { w.opener = null; } catch (e) {}
+  return true;
+}
+function openIntent(s) {
+  const url = 'https://x.com/intent/post?text=' + encodeURIComponent(s.text);
+  const opened = openInNewTab(url);
+  let copied = false;
+  try {
+    if (s.blob && navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': s.blob })]).then(() => {
+        copied = true; toast('卡片图片已复制并保存。请在发帖页面粘贴（Ctrl/⌘+V）或作为附件上传');
+      }).catch(() => {});
+    }
+  } catch (e) {}
+  downloadCard();
+  setTimeout(() => { if (!copied) toast('卡片图片已保存。请在发帖页面作为附件上传'); }, 400);
+  const note = document.querySelector('.screen.active .note');
+  if (note) {
+    note.textContent = opened
+      ? '图片已自动保存。把它贴到另一个标签页打开的 X 发帖页上，让大家都来解读吧。'
+      : '没能自动打开发帖页面。可以点这里在另一个标签页打开 →';
+    if (!opened) {
+      // pop-up blocked (e.g. after the share sheet failed): a tap on a real link always opens a new tab
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'x-link'; a.textContent = '打开 X 的发帖页面';
+      note.append(' ', a);
+    }
+  }
+}
+
+/* =====================================================
+   RED FREE GAMES 共通（他のゲーム・要望フォーム・アクセス解析）
+===================================================== */
+const SITE_URL = 'https://red-freegames.github.io/';
+// 要望・バグ報告フォーム（共通のGoogleフォーム）。「対象のゲーム」に同じ名前の選択肢を追加すると選択済みで開く
+const GAME_NAME = '临终留言';
+const FEEDBACK_VIEW = 'https://docs.google.com/forms/d/e/1FAIpQLSfJ2DevI46AJiB_kUAmPGOvckFRqzzSP_iCVd5qiikxr9SIOg/viewform';
+['fbTitle', 'fbResult'].forEach(id => {
+  $('#' + id).href = `${FEEDBACK_VIEW}?usp=pp_url&entry.2056875219=${encodeURIComponent(GAME_NAME)}`;
+});
+// アクセス解析（Googleアナリティクス4）。本番（github.io）でだけ計測し、画面には何も出さない
+const GA_ID = 'G-FC7LD0DJTQ';
+(function initAnalytics() {
+  if (!GA_ID || !/\.github\.io$/.test(location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID, { page_title: GAME_NAME });
+  const s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+  document.head.appendChild(s);
+})();
+// ゲーム内の出来事を記録する（失敗しても遊びには影響させない）
+function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+
+/* ---------- input ---------- */
+function setRaw(e) { raw.x = e.clientX; raw.y = e.clientY; hasPointer = true; }
+game.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  setRaw(e);
+  if (state === 'ready' || state === 'play') touchMode = e.pointerType !== 'mouse';
+  if (state === 'ready') { initAudio(); startPlay(performance.now()); }
+  if (state !== 'play') return;
+  try { game.setPointerCapture(e.pointerId); } catch (err) {}
+  down = true;
+  beginStroke(performance.now());
+});
+game.addEventListener('pointermove', setRaw);
+const up = e => {
+  if (e.pointerType !== 'mouse') hasPointer = false;
+  if (!down) return;
+  down = false; lag = 0; if (state === 'play') endStroke();
+};
+game.addEventListener('pointerup', up);
+game.addEventListener('pointercancel', up);
+game.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hasPointer = false; } });
+game.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('touchmove', e => { if (state === 'play' || state === 'ready') e.preventDefault(); }, { passive: false });
+
+/* ---------- case select (every case is played on its own) ---------- */
+// best record per case, kept only in this browser (a convenience; the game works without it)
+const BEST_KEY = 'dying-calligraphy:best:v2';
+function loadBest() { try { return JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch (e) { return {}; } }
+function saveBest(r) {
+  if (r.unreadable || r.custom) return;
+  try {
+    const all = loadBest(), cur = all[r.stageIdx];
+    if (!cur || r.score > cur.score) { all[r.stageIdx] = { score: r.score, verdict: r.verdict }; localStorage.setItem(BEST_KEY, JSON.stringify(all)); }
+  } catch (e) {}
+}
+function renderStageList() {
+  const best = loadBest();
+  $('#stageList').innerHTML = '';
+  STAGES.forEach((st, i) => {
+    const b = document.createElement('button');
+    b.className = 't-stage';
+    b.innerHTML = '<b></b><em></em><span></span><span class="best"></span>';
+    b.querySelector('b').textContent = st.name;
+    b.querySelector('em').innerHTML = `${st.sec}秒<small>被刺 ▶</small>`;
+    b.querySelector('span').textContent = `凶手的名字：${st.type}`;
+    const bs = b.querySelector('.best');
+    if (best[i]) bs.textContent = `最高纪录：${best[i].verdict}（解读率 ${best[i].score}%）`;
+    else { bs.textContent = '还没有挑战过'; bs.classList.add('none'); }
+    b.addEventListener('click', () => { customStage = null; stageIdx = i; enterGame(); });
+    $('#stageList').appendChild(b);
+  });
+}
+function toTitle() {
+  state = 'title'; customStage = null; renderStageList(); show('title'); scr.title.scrollTop = 0;
+  // leaving the custom case: drop its settings from the address bar so a reload opens the normal title
+  if (/[#&]c=/.test(location.hash)) try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
+}
+renderStageList();
+
+/* ---------- custom case setup ---------- */
+// the settings travel in the URL fragment (#c=…, base64url JSON) so a link can be shared without the
+// words sitting in plain sight; nothing is sent to a server
+const cu = { text: '', victim: '', sec: 10, lv: 1, vis: 1 };
+// spaces, control characters and invisible direction/zero-width marks are dropped (built from code points on purpose)
+const BAD_CHARS = new RegExp('[' + [[0, 31], [127, 127], [0x200b, 0x200f], [0x2028, 0x202e]].map(([a, b]) => String.fromCharCode(a) + '-' + String.fromCharCode(b)).join('') + ']', 'g');
+const cleanText = (s, max) => [...String(s || '').replace(/\s+/g, '').replace(BAD_CHARS, '')].slice(0, max).join('');
+const b64e = s => { const b = new TextEncoder().encode(s); let t = ''; b.forEach(x => t += String.fromCharCode(x)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64d = s => { const t = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(t, c => c.charCodeAt(0))); };
+function customUrl() {
+  const base = location.href.split(/[?#]/)[0];
+  return base + '#c=' + b64e(JSON.stringify({ w: cu.text, v: cu.victim || undefined, t: cu.sec, d: cu.lv, e: cu.vis }));
+}
+function readCustomHash() {
+  const m = /[#&]c=([A-Za-z0-9_-]+)/.exec(location.hash);
+  if (!m) return false;
+  try {
+    const o = JSON.parse(b64d(m[1]));
+    cu.text = cleanText(o.w, CUSTOM_MAX);
+    cu.victim = cleanText(o.v, 12);
+    cu.sec = clamp(Math.round(+o.t) || 10, CUSTOM_SEC[0], CUSTOM_SEC[1]);
+    cu.lv = clamp(Math.round(+o.d) || 0, 0, CUSTOM_LEVELS.length - 1);
+    cu.vis = o.e === undefined ? 1 : clamp(Math.round(+o.e) || 0, 0, CUSTOM_VISION.length - 1);   // links made before this option: the middle
+    return !!cu.text;
+  } catch (e) { return false; }
+}
+function syncCustomForm() {
+  $('#cuText').value = cu.text; $('#cuVictim').value = cu.victim;
+  $('#cuSec').value = cu.sec; $('#cuSecV').textContent = cu.sec;
+  $('#cuCount').textContent = `${[...cu.text].length} / ${CUSTOM_MAX}文字`;
+  document.querySelectorAll('#cuLv button').forEach((b, i) => { b.classList.toggle('on', i === cu.lv); b.setAttribute('aria-checked', i === cu.lv); });
+  document.querySelectorAll('#cuVis button').forEach((b, i) => { b.classList.toggle('on', i === cu.vis); b.setAttribute('aria-checked', i === cu.vis); });
+  $('#cuGo').disabled = !cu.text;
+}
+const levelButtons = (list, box, key) => list.forEach((l, i) => {
+  const b = document.createElement('button');
+  b.textContent = l.label; b.setAttribute('role', 'radio');
+  b.addEventListener('click', () => { cu[key] = i; syncCustomForm(); });
+  $(box).appendChild(b);
+});
+levelButtons(CUSTOM_LEVELS, '#cuLv', 'lv');
+levelButtons(CUSTOM_VISION, '#cuVis', 'vis');
+// never rewrite the field while the IME is still composing (Japanese / Chinese input), only once it is committed
+const bindText = (el, max, set) => {
+  const apply = () => { const v = cleanText(el.value, max); if (v !== el.value) el.value = v; set(v); };
+  el.addEventListener('input', e => { if (!e.isComposing) apply(); });
+  el.addEventListener('compositionend', apply);
+};
+bindText($('#cuText'), CUSTOM_MAX, v => { cu.text = v; syncCustomForm(); });
+bindText($('#cuVictim'), 12, v => { cu.victim = v; });
+$('#cuSec').addEventListener('input', e => { cu.sec = +e.target.value; $('#cuSecV').textContent = cu.sec; });
+function openCustom() { state = 'custom'; customStage = null; syncCustomForm(); show('custom'); scr.custom.scrollTop = 0; }
+function startCustom() {
+  if (!cu.text) return;
+  const lv = CUSTOM_LEVELS[cu.lv], vs = CUSTOM_VISION[cu.vis], n = [...cu.text].length;
+  customStage = { custom: true, name: '自定义案件', type: `${n}字・${lv.label}・视野：${vs.label}`, sec: cu.sec,
+    sway: vs.sway, vis: vs.vis, speed: lv.speed, len: 0.4 * n, odai: [cu.text], victim: cu.victim };
+  try { history.replaceState(null, '', customUrl()); } catch (e) {}
+  enterGame();
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+$('#btnCustom').addEventListener('click', openCustom);
+$('#cuGo').addEventListener('click', startCustom);
+$('#cuBack').addEventListener('click', toTitle);
+$('#cuLink').addEventListener('click', async () => {
+  if (!cu.text) { toast('请先在「想留下的话」里输入'); return; }
+    toast(await copyText(customUrl()) ? '复制用这个设置能玩的 URL' : '复制失败');
+});
+if (readCustomHash()) openCustom();
+
+$('#btnRetry').addEventListener('click', () => enterGame());
+$('#btnNext').addEventListener('click', () => { if (stageIdx < STAGES.length - 1) { stageIdx++; enterGame(); } });
+$('#btnSelect').addEventListener('click', () => { if (customStage) openCustom(); else toTitle(); });
+document.querySelectorAll('.btnX').forEach(b => b.addEventListener('click', shareX));
+document.querySelectorAll('.btnSave').forEach(b => b.addEventListener('click', () => { if (shareCtx) { downloadCard(); toast('卡片图片已保存'); } }));
+window.addEventListener('resize', () => { if (state === 'ready') resetGame(); });
+
+/* ---------- main loop ---------- */
+function loop(now) {
+  requestAnimationFrame(loop);
+  frame++;
+  const dt = clamp((now - lastFrame) / 1000, 0, 0.05); lastFrame = now;
+  fs = dt * 60;
+  if (state === 'play') {
+    // the frame timestamp can be a few ms older than the touch that started the clock:
+    // never let elapsed go negative (a negative power below turns everything into NaN)
+    elapsed = Math.max(0, (now - t0) / 1000);
+    if (elapsed >= T) { elapsed = T; updateFx(now); die(); }
+  }
+  if (state === 'play' || state === 'ready') {
+    updateView(now);
+    if (down && state === 'play') {
+      // the dying arm can only move so fast: it chases the finger at a capped speed
+      const step = base * speedOf() * dt;
+      const dx = raw.x - hand.x, dy = raw.y - hand.y, d = Math.hypot(dx, dy);
+      if (d > step) { hand.x += dx / d * step; hand.y += dy / d * step; lag = d - step; }
+      else { hand.x = raw.x; hand.y = raw.y; lag = 0; }
+      // you aim at a spot on the screen, but the swaying floor puts the ink somewhere else
+      const f = toFloor(hand.x, hand.y);
+      addPoint(f.x, f.y, hand.x, hand.y, now);
+    } else lag = 0;
+    $('#slow').classList.toggle('on', state === 'play' && lag > base * 0.15);
+  }
+  if (drips.length) updateDrips();
+  drawPen();
+  if (state === 'play') updateFx(now);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
