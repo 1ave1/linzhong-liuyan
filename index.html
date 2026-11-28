@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -9,6 +9,7 @@
 <meta property="og:title" content="临终留言">
 <meta property="og:description" content="被刺了。在沉入黑暗之前用血写下凶手的名字。在看不见的情况下写下的字，警察（大家）能解读吗？">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://1ave1.github.io/linzhong-liuyan/">
 <meta property="og:image" content="https://1ave1.github.io/linzhong-liuyan/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,8 +23,8 @@
   --blood2:#c3121d;
   --ink:#1b2130;
   --paper:#f4f1ea;
-  --brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;
-  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --brush:"Ma Shan Zheng","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Heiti SC",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0b0505;color:#eee;font-family:var(--sans);overflow:hidden;
@@ -1500,7 +1501,7 @@ function drawMarker(g, x, y, s, label) {
   g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(s * .55, s * 1.02, s * .7, s * .12, 0, 0, 7); g.fill();
   g.fillStyle = '#f7c600'; g.beginPath(); g.moveTo(0, s); g.lineTo(s * .22, 0); g.lineTo(s * .9, 0); g.lineTo(s * 1.1, s); g.closePath(); g.fill();
   g.fillStyle = '#d9a800'; g.beginPath(); g.moveTo(s * .9, 0); g.lineTo(s * 1.1, s); g.lineTo(s * 1.25, s * .92); g.lineTo(s * 1.0, 0); g.closePath(); g.fill();
-  g.fillStyle = '#111'; g.font = `900 ${s * .55}px "Zen Kaku Gothic New",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#111'; g.font = `900 ${s * .55}px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(label, s * .55, s * .55);
   g.restore();
 }
@@ -1510,7 +1511,7 @@ const odaiHint = name => [...name].map((ch, i) => i ? '〇' : ch).join('');
 function makeCard(ev, res, mode = 'answer') {
   const c = document.createElement('canvas'); c.width = 1200; c.height = 1200;
   const g = c.getContext('2d');
-  const BR = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif', SA = '"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif';
+  const BR = '"Ma Shan Zheng","Noto Serif SC","Songti SC","STSong","SimSun",serif', SA = '"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif';
   g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 1200, 1200);
   g.strokeStyle = 'rgba(30,40,60,.06)'; g.lineWidth = 1;
   for (let i = 0; i <= 1200; i += 40) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1200); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(1200, i); g.stroke(); }
@@ -1597,10 +1598,10 @@ async function loadFonts(texts) {
   try {
     await Promise.race([
       Promise.all([
-        document.fonts.load('52px "Yuji Syuku"', texts),
-        document.fonts.load('900 150px "Zen Kaku Gothic New"', texts),
-        document.fonts.load('700 26px "Zen Kaku Gothic New"', texts),
-        document.fonts.load('500 20px "Zen Kaku Gothic New"', texts),
+        document.fonts.load('52px "Ma Shan Zheng"', texts),
+        document.fonts.load('900 150px "Noto Sans SC"', texts),
+        document.fonts.load('700 26px "Noto Sans SC"', texts),
+        document.fonts.load('500 20px "Noto Sans SC"', texts),
       ]),
       new Promise(r => setTimeout(r, 1500)),
     ]);
