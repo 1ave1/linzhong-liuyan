@@ -940,15 +940,14 @@ const CUSTOM_VERDICTS = [
 ];
 const GUESS_LO = ['「咖喱乌冬」', '「明天是垃圾焚烧日」', '某种古代文字', '「大概是左边」', '地图（宝物的所在地？）', '「川」或者猫的背影', '福笑脸（失败）'];
 /* =====================================================================
-   判定（AI鑑識）
-   1. 書いた順番で画を「文字」に分ける。書き順＝読み順なので、横書き・縦書き・
-      2文字ずつ（横／縦）など、どんな並べ方でも同じ方法で分けられる。
-   2. 文字ごとに「狙った形（画面上）」と「床に残った形」を比べる。
-      回転・拡大縮小・位置ずれは文字が丸ごと動くだけで読めるので許し、
-      文字の中で画どうしがずれた分（＝崩れ）だけを数える。
-   3. 床の上で文字どうしが重なっていないか、順番が入れ替わっていないか、
-      間隔が崩れていないかを見る。
-   4. お題の名前の本来の画数と比べて、書き足りない／なぐり書きを見分ける。
+   判定（AI 鉴识）
+   1. 按书写顺序把笔画切分成「字符」。书写顺序＝阅读顺序，所以横写・竖写・
+      每两字一组（横／竖）等各种排列方式，都能用同一套方法切开。
+   2. 逐字比较「想写的形状（屏幕上）」与「留在地板上的形状」。
+      旋转・缩放・位置偏移只是整个字在动，仍然认得出，所以放过；
+      只统计字内部笔画错位的部分（＝崩坏）。
+   3. 看地板上的字有没有互相重叠、顺序有没有调换、间距有没有崩。
+   4. 对照题面名字本来的笔画数，分辨「没写完」与「潦草」。
 ===================================================================== */
 const box0 = () => ({ x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
 const boxAdd = (b, x, y) => { if (x < b.x0) b.x0 = x; if (y < b.y0) b.y0 = y; if (x > b.x1) b.x1 = x; if (y > b.y1) b.y1 = y; return b; };
@@ -1066,7 +1065,7 @@ function writtenFeature(strokeList) {   // strokeList: [[{x,y},...], ...] as the
   const P = newPlanes();
   for (const s of strokeList) {
     if (s.length === 1) { for (let d = 0; d < 4; d++) addDir(P, ox + (s[0].x - b.x0) * k, oy + (s[0].y - b.y0) * k, d * Math.PI / 4, 0.3); continue; }
-    // short strokes (dots of シ・ウ, dakuten) are blobs in print but tiny lines by hand: give them more weight
+    // short strokes (isolated dots and dakuten marks) are blobs in print but tiny lines by hand: give them more weight
     let sl = 0;
     for (let i = 1; i < s.length; i++) sl += Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y) * k;
     const wt = 0.5 * clamp(11 / Math.max(sl, 0.1), 1, 4);
@@ -1155,7 +1154,7 @@ function recognizeF(f, target) {
     the rest happen to resemble the お題 more than any other suspect and are given the benefit of the doubt) */
 const NAME_RULE = { maxBetter: 0, maxGapMean: 0.12, charGap: 0.05 };
 // split the strokes (in writing order) into the characters of `name` so that it reads as `name` best.
-// Characters with widely separated strokes (い, 川, 小…) can fool a split by position alone.
+  // 笔画间距很大的字（如「川」「小」…）只靠位置切分会被骗。
 function splitAsName(strokesList, name) {
   const m = strokesList.length, n = name.length;
   if (m < n) return null;
@@ -1187,8 +1186,8 @@ function splitAsName(strokesList, name) {
 }
 function nameMatch(charStrokes, odaiName, suspects, allStrokes) {
   const name = [...odaiName];
-  // two ways to cut the writing into characters: by position (the judge's own split) and "as the お題 would be
-  // written" — the お題 gets whichever reads better (being lenient on purpose)
+  // 把笔迹切成字符的两种方式：按位置切（判官自己的切法），以及"照着题面应该写成什么样"来切
+  // ——题面取其中读起来更顺的一种（有意从宽）
   const tries = [charStrokes];
   const guided = allStrokes && allStrokes.length <= 60 ? splitAsName(allStrokes, name) : null;
   if (guided) tries.push(guided);
@@ -1332,7 +1331,7 @@ function analyze() {
     if (!c) return 0;
     return clamp(c.shape * (1 - 0.8 * coll[i]) * (present[i] ? 1 : 0.4) * (0.6 + 0.4 * strokeS), 0, 1);
   });
-  // 1) Is it the お題 name at all? (whole-name check, lenient: any reasonable resemblance passes)
+  // 1) 到底是不是题面那个名字？（整名判断，从宽：相似即可通过）
   const toScreen = it => it.pts.map(q => ({ x: q.sx, y: q.sy }));
   const nm = nameMatch(groups.map(g => g.map(toScreen)), odai, suspectsOf(lvl()),
     [...items, ...minors].sort((a, b) => a.i - b.i).map(toScreen));
@@ -1340,7 +1339,7 @@ function analyze() {
   const legibMean = writtenN ? legib.slice(0, writtenN).reduce((a, b) => a + b, 0) / writtenN : 0;
   // 2) clearly somebody else's name → 冤罪 (if it is legible) / otherwise no clue at all
   const framed = count > 0 && !nm.isOdai && legibMean >= 0.35;
-  // 3) the お題 name → the 解読率 is how legible it stayed on the floor
+  // 3) 题面名字 → 解读率就是它在地板上保留得有多清楚
   const read = nm.isOdai ? legib : legib.map(() => 0);
   const meanRead = read.reduce((a, b) => a + b, 0) / n;
   if (/[?&]debug/.test(location.search)) window.__judge = { groups: groups.map(g => g.map(it => it.i)), chars: chars.map(c => ({ shape: +c.shape.toFixed(2), scribble: +c.scribble.toFixed(2), size: Math.round(c.size), sc: [Math.round(c.sc.x), Math.round(c.sc.y)] })), name: { isOdai: nm.isOdai, better: nm.better, gapMean: +nm.gapMean.toFixed(3), closeChars: nm.closeChars, best: nm.per.map(p => p ? p.best : '-').join('') }, medSize, coll, present, legib, read, framed, strokeS, lenS, charsS, layoutS, orderS, spaceS, stray };
@@ -1357,7 +1356,7 @@ function analyze() {
   if (unreadable) score = 0;
   const fin = v => Number.isFinite(v) ? v : 0;
 
-  // AI decoding: a legible character is read as the お題 character if it matches, otherwise as what it looks like
+  // AI 解读：能认出的字，若与题面相符就记作题面字，否则按它实际像的字记录
   const decoded = name.map((ch, i) => {
     if (!chars[i]) return '？';
     const seen = legib[i] >= 0.6 || (legib[i] >= 0.4 && rnd() < (legib[i] - 0.4) * 5);
@@ -1505,9 +1504,9 @@ function drawMarker(g, x, y, s, label) {
   g.fillText(label, s * .55, s * .55);
   g.restore();
 }
-// quiz hint: first character shown, the rest hidden (タナカ → タ〇〇)
+// quiz 模式提示：只显示第一个字，其余打码（田中 → 田〇）
 const odaiHint = name => [...name].map((ch, i) => i ? '〇' : ch).join('');
-// mode 'answer': the お題 is printed (the fun is the gap) / 'quiz': only a hint (others try to decode it)
+// mode 'answer'：印出题面（趣味在于留白）/ 'quiz'：只给提示（让别人来解读）
 function makeCard(ev, res, mode = 'answer') {
   const c = document.createElement('canvas'); c.width = 1200; c.height = 1200;
   const g = c.getContext('2d');
@@ -1539,7 +1538,7 @@ function makeCard(ev, res, mode = 'answer') {
   const ry = py + ph + 14 + 12;
   g.fillStyle = '#fff'; g.fillRect(px, ry, 420, 30); g.strokeStyle = '#1b2130'; g.lineWidth = 2; g.strokeRect(px, ry, 420, 30);
   for (let i = 0; i <= 20; i++) { g.fillStyle = '#1b2130'; g.fillRect(px + i * 21, ry, 2, i % 5 === 0 ? 18 : 10); }
-  // the お題 next to the ruler: the answer, or only a hint in quiz mode
+  // 尺子旁边的题面：答案是它，quiz 模式下则只是提示
   {
     const label = res.custom ? (mode === 'quiz' ? '留下的话（提示）' : '留下的话') : mode === 'quiz' ? '题面（提示）' : '题面';
     const tail = res.custom ? '' : res.stageType;
@@ -1831,13 +1830,13 @@ function openIntent(s) {
    RED FREE GAMES 共通（他のゲーム・要望フォーム・アクセス解析）
 ===================================================== */
 const SITE_URL = 'https://red-freegames.github.io/';
-// 要望・バグ報告フォーム（共通のGoogleフォーム）。「対象のゲーム」に同じ名前の選択肢を追加すると選択済みで開く
+// 需求・Bug 报告表单（共用 Google 表单）。在「対象的ゲーム」里加上同名选项，就会带着选中状态打开
 const GAME_NAME = '临终留言';
 const FEEDBACK_VIEW = 'https://docs.google.com/forms/d/e/1FAIpQLSfJ2DevI46AJiB_kUAmPGOvckFRqzzSP_iCVd5qiikxr9SIOg/viewform';
 ['fbTitle', 'fbResult'].forEach(id => {
   $('#' + id).href = `${FEEDBACK_VIEW}?usp=pp_url&entry.2056875219=${encodeURIComponent(GAME_NAME)}`;
 });
-// アクセス解析（Googleアナリティクス4）。本番（github.io）でだけ計測し、画面には何も出さない
+// 访问统计（Google Analytics 4）。只在正式环境（github.io）统计，屏幕上不显示任何东西
 const GA_ID = 'G-FC7LD0DJTQ';
 (function initAnalytics() {
   if (!GA_ID || !/\.github\.io$/.test(location.hostname)) return;
@@ -1848,7 +1847,7 @@ const GA_ID = 'G-FC7LD0DJTQ';
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
   document.head.appendChild(s);
 })();
-// ゲーム内の出来事を記録する（失敗しても遊びには影響させない）
+// 记录游戏内发生的事（失败也不会影响游玩）
 function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
 
 /* ---------- input ---------- */
