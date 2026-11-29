@@ -16,7 +16,17 @@
 <link rel="canonical" href="https://1ave1.github.io/linzhong-liuyan/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  注意：这里**故意不**加载 Google 的 Ma Shan Zheng。
+  它被切成 92 个 unicode-range 子集，浏览器按需加载 —— 只要页面上有一个字
+  不在已加载的子集里，就会去请求新子集（实测 23 个额外请求），
+  而且那个字在子集到达前会先回退到宋体，造成同一词里字形混排。
+
+  书法体改用本地子集（fonts/MaShanZheng-subset.woff2），随页面一次到位。
+  自定义案件里玩家输入的生僻字，如果本地子集没有，
+  会由 JS 按需单独注入 Google 版（见 ensureGoogleBrush()），不在首屏路径上。
+-->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    本地书法体（子集化内嵌）
@@ -28,7 +38,7 @@
    （「赵安东」的「安」、「重做这起案件」的「这」都是这种）。
 
    这里内嵌一个子集化后的单文件版本（fonts/MaShanZheng-subset.woff2，
-   902 字形 / 约 351 KB），随页面一次到位，永不回退。
+   覆盖全部题面用字 + 静态文案 + ASCII），随页面一次到位，永不回退。
    ============================================================ */
 @font-face{
   font-family:"Ma Shan Zheng Local";
@@ -43,7 +53,8 @@
   --ink:#1b2130;
   --paper:#f4f1ea;
   /* 书法体栈：本地子集优先 → Google 版（同一款字体，补本地子集没覆盖的字，
-     例如自定义案件里玩家自己输入的字）→ Noto Serif SC（补标点）。
+     例如自定义案件里玩家自己输入的生僻字；由 ensureGoogleBrush() 按需加载）
+     → Noto Serif SC（补标点）。
      两个 Ma Shan Zheng 是同一款字体，字形一致，混用不会出现视觉断层。 */
   --brush:"Ma Shan Zheng Local","Ma Shan Zheng","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Heiti SC",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -1939,6 +1950,29 @@ function toTitle() {
     document.fonts.load('400 20px "Ma Shan Zheng Local"', '临终留言凶手的血字');
   } catch (e) {}
 })();
+
+// ---------- 生僻字兜底：按需拉取 Google 版 Ma Shan Zheng ----------
+// 自定义案件允许玩家输入任意汉字。本地子集只有 ~1000 字，
+// 生僻字不在里面的话会回退到宋体，与旁边的书法体混排。
+// 这里在真正需要时才注入 Google 版（同一款字体，字形一致），
+// 不在首屏路径上 —— 免得每次开页面都背上几十个子集请求。
+let googleBrushReady = null;
+function ensureGoogleBrush() {
+  if (googleBrushReady) return googleBrushReady;
+  googleBrushReady = new Promise(resolve => {
+    try {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap';
+      link.onload = () => resolve(true);
+      link.onerror = () => resolve(false);
+      document.head.appendChild(link);
+      // 给浏览器一点时间把样式表应用上
+      setTimeout(() => resolve(true), 1200);
+    } catch (e) { resolve(false); }
+  });
+  return googleBrushReady;
+}
 renderStageList();
 
 /* ---------- custom case setup ---------- */
@@ -1985,7 +2019,13 @@ levelButtons(CUSTOM_LEVELS, '#cuLv', 'lv');
 levelButtons(CUSTOM_VISION, '#cuVis', 'vis');
 // never rewrite the field while the IME is still composing (Japanese / Chinese input), only once it is committed
 const bindText = (el, max, set) => {
-  const apply = () => { const v = cleanText(el.value, max); if (v !== el.value) el.value = v; set(v); };
+  const apply = () => {
+    const v = cleanText(el.value, max);
+    if (v !== el.value) el.value = v;
+    set(v);
+    // 玩家输入了本地子集没有的字 → 按需拉 Google 版，保证字形不混排
+    if (v) ensureGoogleBrush();
+  };
   el.addEventListener('input', e => { if (!e.isComposing) apply(); });
   el.addEventListener('compositionend', apply);
 };
