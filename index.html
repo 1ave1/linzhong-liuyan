@@ -18,12 +18,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+/* ============================================================
+   本地书法体（子集化内嵌）
+   ---------------------------------------------------------
+   为什么不用 Google Fonts 的 Ma Shan Zheng：
+   它被切成 92 个 unicode-range 子集，浏览器按需加载。
+   子集没到位时，该字会 fallback 到字体栈里的下一个（宋体），
+   于是同一个词里前半段书法体、后半段宋体 —— 字形不统一
+   （「赵安东」的「安」、「重做这起案件」的「这」都是这种）。
+
+   这里内嵌一个子集化后的单文件版本（fonts/MaShanZheng-subset.woff2，
+   902 字形 / 约 351 KB），随页面一次到位，永不回退。
+   ============================================================ */
+@font-face{
+  font-family:"Ma Shan Zheng Local";
+  src:url("fonts/MaShanZheng-subset.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
   --blood:#8e0b12;
   --blood2:#c3121d;
   --ink:#1b2130;
   --paper:#f4f1ea;
-  --brush:"Ma Shan Zheng","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  /* 书法体栈：本地子集优先 → Google 版（同一款字体，补本地子集没覆盖的字，
+     例如自定义案件里玩家自己输入的字）→ Noto Serif SC（补标点）。
+     两个 Ma Shan Zheng 是同一款字体，字形一致，混用不会出现视觉断层。 */
+  --brush:"Ma Shan Zheng Local","Ma Shan Zheng","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Heiti SC",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1510,7 +1532,7 @@ const odaiHint = name => [...name].map((ch, i) => i ? '〇' : ch).join('');
 function makeCard(ev, res, mode = 'answer') {
   const c = document.createElement('canvas'); c.width = 1200; c.height = 1200;
   const g = c.getContext('2d');
-  const BR = '"Ma Shan Zheng","Noto Serif SC","Songti SC","STSong","SimSun",serif', SA = '"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif';
+  const BR = '"Ma Shan Zheng Local","Ma Shan Zheng","Noto Serif SC","Songti SC","STSong","SimSun",serif', SA = '"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif';
   g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 1200, 1200);
   g.strokeStyle = 'rgba(30,40,60,.06)'; g.lineWidth = 1;
   for (let i = 0; i <= 1200; i += 40) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1200); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(1200, i); g.stroke(); }
@@ -1597,7 +1619,7 @@ async function loadFonts(texts) {
   try {
     await Promise.race([
       Promise.all([
-        document.fonts.load('52px "Ma Shan Zheng"', texts),
+        document.fonts.load('52px "Ma Shan Zheng Local"', texts),
         document.fonts.load('900 150px "Noto Sans SC"', texts),
         document.fonts.load('700 26px "Noto Sans SC"', texts),
         document.fonts.load('500 20px "Noto Sans SC"', texts),
@@ -1907,6 +1929,16 @@ function toTitle() {
   // leaving the custom case: drop its settings from the address bar so a reload opens the normal title
   if (/[#&]c=/.test(location.hash)) try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
 }
+
+// ---------- 本地书法体：尽早加载，避免首屏闪一下宋体 ----------
+// @font-face 的 font-display:swap 意味着字体没到位时会先用 fallback 显示，
+// 于是标题页会「先宋体后书法体」闪一下。把字体请求提前发起。
+(function preloadBrush() {
+  try {
+    document.fonts.load('400 40px "Ma Shan Zheng Local"', '临终留言凶手的血字');
+    document.fonts.load('400 20px "Ma Shan Zheng Local"', '临终留言凶手的血字');
+  } catch (e) {}
+})();
 renderStageList();
 
 /* ---------- custom case setup ---------- */
