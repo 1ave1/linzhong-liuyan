@@ -4,8 +4,15 @@ dist/
 # 日文原版，仅供对照，不要提交
 _原版参考/
 
+# 识别算法探针（原版副本注入脚本生成，一次性）
+_probe_*.html
+
+# Unicode Unihan 数据库下载缓存（生成笔画表.py 会自动重新下载）
+_cache/
+
 # 备份文件
 *.bak
+index.orig.bak
 
 # Python
 __pycache__/
